@@ -1,0 +1,93 @@
+package dev.saturnclient.systems.modules.combat;
+
+import dev.saturnclient.SaturnClient;
+import dev.saturnclient.settings.ModeSetting;
+import dev.saturnclient.settings.PercentSetting;
+import dev.saturnclient.settings.RaycastSetting;
+import dev.saturnclient.systems.modules.Category;
+import dev.saturnclient.systems.modules.Module;
+import dev.saturnclient.systems.modules.player.MultiActionsModule;
+import dev.saturnclient.utils.combat.AttackUtils;
+import dev.saturnclient.utils.combat.CriticalHitTiming;
+import dev.saturnclient.utils.combat.EnemyRaycast;
+import dev.saturnclient.utils.combat.TargetFinder;
+import dev.saturnclient.utils.combat.Targets;
+import dev.saturnclient.utils.player.Gameplay;
+import dev.saturnclient.utils.player.SlotSelection;
+import dev.saturnclient.utils.rotation.Rotation;
+import dev.saturnclient.utils.rotation.RotationRaycast;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+
+public final class TriggerbotModule extends Module {
+    private final ModeSetting critMode = addSetting(new ModeSetting("Crit mode", "Off", "Off", "Smart", "Strict"));
+    private final PercentSetting swordCooldown = addSetting(new PercentSetting("Sword cooldown", 90));
+    private final PercentSetting itemCooldown = addSetting(new PercentSetting("Item cooldown", 100));
+    private final RaycastSetting raycast = addSetting(new RaycastSetting());
+
+    public TriggerbotModule() {
+        super("TriggerBot", "Attacks players you are looking at.", Category.COMBAT);
+    }
+
+    @Override
+    public void tickInput(Minecraft client) {
+        if (!Gameplay.canAct(client) || client.gameMode == null || client.player.isHandsBusy() || SlotSelection.isOwned()) {
+            return;
+        }
+        var rotation = RotationRaycast.interactionRotation(client, 1);
+        attack(client, raycast.target() ? nearestTrace(client, rotation) : client.hitResult);
+    }
+
+    @Override
+    protected void onDisable() {
+        CriticalHitTiming.resetSprint();
+    }
+
+    private void attack(Minecraft client, HitResult targetHit) {
+        var player = client.player;
+        if (!(targetHit instanceof EntityHitResult hit) || !(hit.getEntity() instanceof Player target)
+                || !TargetFinder.eligible(client, target, true) || !AttackUtils.isInRange(player, hit)) {
+            return;
+        }
+        var multiActions = SaturnClient.MODULES.get(MultiActionsModule.class);
+        if (player.isUsingItem() && !multiActions.isEnabled()) return;
+        SaturnClient.TARGETS.report(target);
+
+        int cooldown = player.getMainHandItem().is(ItemTags.SWORDS) ? swordCooldown.get() : itemCooldown.get();
+        if (player.getAttackStrengthScale(0) < cooldown / 100f) return;
+
+        if (!critMode.get().equals("Off")) {
+            boolean strict = critMode.get().equals("Strict");
+            if (!CriticalHitTiming.canAttack(client, strict, true)) return;
+            if (CriticalHitTiming.wouldCritical(player, true)) CriticalHitTiming.stopSprint();
+            if (!CriticalHitTiming.canAttack(client, strict, false)) return;
+        }
+
+        var stack = player.getMainHandItem();
+        if (!stack.isItemEnabled(client.level.enabledFeatures()) || player.cannotAttackWithItem(stack, 0)) return;
+        if (player.isUsingItem() && multiActions.attackWhileUsing(client, () -> AttackUtils.attack(client, target))) return;
+        if (player.isUsingItem() && !multiActions.holdsWhileAttacking(player)) return;
+        AttackUtils.attack(client, target);
+    }
+
+    private static EntityHitResult nearestTrace(Minecraft client, Rotation rotation) {
+        var eyes = client.player.getEyePosition();
+        EntityHitResult best = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (Player candidate : client.level.players()) {
+            if (candidate == client.player || !Targets.attackable(client, candidate)) continue;
+            var hit = EnemyRaycast.trace(client, candidate, rotation);
+            if (hit == null) continue;
+            double distance = hit.getLocation().distanceToSqr(eyes);
+            if (distance < bestDistance) {
+                best = hit;
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+}

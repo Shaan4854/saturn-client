@@ -1,0 +1,360 @@
+package dev.saturnclient.systems.modules;
+
+import dev.saturnclient.SaturnClient;
+import dev.saturnclient.events.EventHandler;
+import dev.saturnclient.events.ModuleToggleEvent;
+import dev.saturnclient.events.PreTickEvent;
+import dev.saturnclient.settings.BindModeSetting;
+import dev.saturnclient.systems.modules.client.ClickGuiModule;
+import dev.saturnclient.systems.modules.client.CycleThemeModule;
+import dev.saturnclient.systems.modules.client.HudEditorModule;
+import dev.saturnclient.systems.modules.client.MenuStyleModule;
+import dev.saturnclient.systems.modules.combat.AimbotModule;
+import dev.saturnclient.systems.modules.combat.BowBotModule;
+import dev.saturnclient.systems.modules.combat.BacktrackModule;
+import dev.saturnclient.systems.modules.combat.FakeLagModule;
+import dev.saturnclient.systems.modules.combat.KnockbackDelayModule;
+import dev.saturnclient.systems.modules.combat.SprintResetModule;
+import dev.saturnclient.systems.modules.combat.AntiBotModule;
+import dev.saturnclient.systems.modules.combat.StickyTargetModule;
+import dev.saturnclient.systems.modules.combat.AnchorAuraModule;
+import dev.saturnclient.systems.modules.combat.AutoAnchorModule;
+import dev.saturnclient.systems.modules.combat.SafeAnchorModule;
+import dev.saturnclient.systems.modules.combat.AutoCrystalModule;
+import dev.saturnclient.systems.modules.combat.CrystalAuraModule;
+import dev.saturnclient.systems.modules.combat.AutoMaceModule;
+import dev.saturnclient.systems.modules.combat.DiveMaceModule;
+import dev.saturnclient.systems.modules.combat.AutoTrapModule;
+import dev.saturnclient.systems.modules.combat.AutoCartModule;
+import dev.saturnclient.systems.modules.combat.CartAuraModule;
+import dev.saturnclient.systems.modules.combat.SafeCartModule;
+import dev.saturnclient.systems.modules.combat.CriticalsModule;
+import dev.saturnclient.systems.modules.combat.HoverTotemModule;
+import dev.saturnclient.systems.modules.combat.AutoTotemModule;
+import dev.saturnclient.systems.modules.combat.KillauraModule;
+import dev.saturnclient.systems.modules.combat.KeyPearlModule;
+import dev.saturnclient.systems.modules.combat.KeyWindModule;
+import dev.saturnclient.systems.modules.combat.ShieldbreakerModule;
+import dev.saturnclient.systems.modules.combat.SpearSwapModule;
+import dev.saturnclient.systems.modules.combat.TriggerbotModule;
+import dev.saturnclient.systems.modules.combat.velocity.VelocityModule;
+import dev.saturnclient.systems.modules.movement.OmnisprintModule;
+import dev.saturnclient.systems.modules.movement.ElytraBoostModule;
+import dev.saturnclient.systems.modules.movement.NoSlowModule;
+import dev.saturnclient.systems.modules.movement.NoWebModule;
+import dev.saturnclient.systems.modules.movement.speed.SpeedModule;
+import dev.saturnclient.systems.modules.combat.PearlCatchModule;
+import dev.saturnclient.systems.modules.combat.PearlGrapplerModule;
+import dev.saturnclient.systems.modules.movement.TargetStrafeModule;
+import dev.saturnclient.systems.modules.movement.NoJumpDelayModule;
+import dev.saturnclient.systems.modules.movement.AutoElyModule;
+import dev.saturnclient.systems.modules.player.AutoExpModule;
+import dev.saturnclient.systems.modules.player.AutoMlgModule;
+import dev.saturnclient.systems.modules.player.ClutchModule;
+import dev.saturnclient.systems.modules.player.FastPlaceModule;
+import dev.saturnclient.systems.modules.player.AntiResourcePackModule;
+import dev.saturnclient.systems.modules.player.MiddleClickFriendModule;
+import dev.saturnclient.systems.modules.player.OptimizerModule;
+import dev.saturnclient.systems.modules.player.MultiActionsModule;
+import dev.saturnclient.systems.modules.player.SpinbotModule;
+import dev.saturnclient.systems.modules.render.CapeModule;
+import dev.saturnclient.systems.modules.render.FogModule;
+import dev.saturnclient.systems.modules.render.PlaceModule;
+import dev.saturnclient.systems.modules.render.TimeModule;
+import dev.saturnclient.systems.modules.render.EffectsModule;
+import dev.saturnclient.systems.modules.render.FakePlayerModule;
+import dev.saturnclient.systems.modules.render.KeybindHudModule;
+import dev.saturnclient.systems.modules.render.KeystrokesModule;
+import dev.saturnclient.systems.modules.render.InventoryHudModule;
+import dev.saturnclient.systems.modules.render.SpeedGraphModule;
+import dev.saturnclient.systems.modules.render.ModuleListModule;
+import dev.saturnclient.systems.modules.render.TrajectoryModule;
+import dev.saturnclient.systems.modules.render.HandShadersModule;
+import dev.saturnclient.systems.modules.render.HandViewModule;
+import dev.saturnclient.systems.modules.render.BlockHighlightModule;
+import dev.saturnclient.systems.modules.render.FreecamModule;
+import dev.saturnclient.systems.modules.render.FreelookModule;
+import dev.saturnclient.systems.modules.render.SmoothCameraModule;
+import dev.saturnclient.systems.modules.render.SwingAnimationsModule;
+import dev.saturnclient.systems.modules.render.NametagsModule;
+import dev.saturnclient.systems.modules.render.HealthIndicatorsModule;
+import dev.saturnclient.systems.modules.render.RadarModule;
+import dev.saturnclient.systems.modules.render.AspectRatioModule;
+import dev.saturnclient.systems.modules.render.RotationsModule;
+import dev.saturnclient.systems.modules.render.TargetHudModule;
+import dev.saturnclient.systems.modules.render.AmbienceModule;
+import dev.saturnclient.systems.modules.render.PostProcessingModule;
+import dev.saturnclient.systems.modules.render.BrutalModule;
+import dev.saturnclient.systems.modules.render.TargetEspModule;
+import dev.saturnclient.systems.modules.render.WatermarkModule;
+import dev.saturnclient.systems.modules.render.DynamicIslandModule;
+import dev.saturnclient.systems.modules.render.esp.EspModule;
+import dev.saturnclient.systems.modules.world.AutoDrainModule;
+import dev.saturnclient.systems.modules.world.AutoWebModule;
+import dev.saturnclient.systems.modules.world.TimerModule;
+import dev.saturnclient.utils.player.SlotSelection;
+
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.ChatScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
+import net.minecraft.client.gui.screens.inventory.BookEditScreen;
+import net.minecraft.client.Minecraft;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ModuleManager {
+    private boolean initialized;
+    private final Map<Class<? extends Module>, Module> modulesByClass = new HashMap<>();
+    private final List<Module> modules = new ArrayList<>();
+    private List<Module> modulesSnapshot = List.of();
+    private final Map<Module, BindState> bindStates = new IdentityHashMap<>();
+
+    public void init() {
+        if (initialized) {
+            return;
+        }
+        SaturnClient.EVENTS.subscribe(this);
+        var velocity = new VelocityModule();
+        var esp = new EspModule();
+        var criticals = new CriticalsModule();
+        var shieldBreaker = new ShieldbreakerModule();
+        var spearSwap = new SpearSwapModule();
+        var autoMace = new AutoMaceModule();
+        var autoCrystal = new AutoCrystalModule();
+        var autoDrain = new AutoDrainModule();
+        var autoWeb = new AutoWebModule();
+        var spinbot = new SpinbotModule();
+        var omnisprint = new OmnisprintModule();
+        var rotationVisuals = new RotationsModule();
+        var clickGui = new ClickGuiModule(this);
+        var menuStyle = new MenuStyleModule(this);
+        var cycleTheme = new CycleThemeModule(this);
+        var targetHud = new TargetHudModule();
+        var watermark = new DynamicIslandModule();
+        register(new AntiBotModule());
+        register(new StickyTargetModule());
+        register(new AimbotModule());
+        register(new BowBotModule());
+        register(new KillauraModule());
+        register(new BacktrackModule());
+        register(new FakeLagModule());
+        register(new KnockbackDelayModule());
+        register(new SprintResetModule());
+        register(criticals);
+        register(shieldBreaker);
+        register(spearSwap);
+        register(autoMace);
+        register(new DiveMaceModule());
+        register(velocity);
+        register(new AutoAnchorModule());
+        register(new AnchorAuraModule());
+        register(new SafeAnchorModule());
+        register(autoCrystal);
+        register(new CrystalAuraModule());
+        register(autoDrain);
+        register(autoWeb);
+        register(new AutoTrapModule());
+        register(new CartAuraModule());
+        register(new AutoCartModule());
+        register(new SafeCartModule());
+        register(new HoverTotemModule());
+        register(new AutoTotemModule());
+        register(new TriggerbotModule());
+        register(spinbot);
+        register(new MiddleClickFriendModule());
+        register(new AutoMlgModule());
+        register(new AutoExpModule());
+        register(new ClutchModule());
+        register(omnisprint);
+        register(new SpeedModule());
+        register(new NoSlowModule());
+        register(new NoWebModule());
+        register(new ElytraBoostModule());
+        register(new PearlCatchModule());
+        register(new PearlGrapplerModule());
+        register(new KeyPearlModule());
+        register(new KeyWindModule());
+        register(new TargetStrafeModule());
+        register(new AutoElyModule());
+        register(new NoJumpDelayModule());
+        register(new FastPlaceModule());
+        register(new OptimizerModule());
+        register(new AntiResourcePackModule());
+        register(new MultiActionsModule());
+        register(new TimerModule());
+        register(rotationVisuals);
+        register(esp);
+        register(new HandShadersModule());
+        register(new BlockHighlightModule());
+        register(new SwingAnimationsModule());
+        register(new HandViewModule());
+        register(new FreelookModule());
+        register(new FreecamModule());
+        register(new SmoothCameraModule());
+        register(new NametagsModule());
+        register(new HealthIndicatorsModule());
+        register(new RadarModule());
+        register(new FakePlayerModule());
+        register(new AspectRatioModule());
+        register(new FogModule());
+        register(new PlaceModule());
+        register(new TimeModule());
+        register(new CapeModule());
+        register(new TrajectoryModule());
+        register(watermark);
+        register(new WatermarkModule());
+        register(targetHud);
+        register(new TargetEspModule());
+        register(new BrutalModule());
+        register(new AmbienceModule());
+        register(new PostProcessingModule());
+        register(new EffectsModule());
+        register(new KeybindHudModule());
+        register(new KeystrokesModule());
+        register(new InventoryHudModule());
+        register(new SpeedGraphModule());
+        register(new ModuleListModule());
+        register(clickGui);
+        register(menuStyle);
+        register(cycleTheme);
+        register(new HudEditorModule(this));
+        initialized = true;
+    }
+
+    public <T extends Module> T get(Class<T> type) {
+        Module module = modulesByClass.get(type);
+        if (module == null) {
+            throw new IllegalArgumentException("Module is not registered: " + type.getSimpleName());
+        }
+        return type.cast(module);
+    }
+
+    public void beforeTick(Minecraft client) {
+        SaturnClient.EVENTS.post(new PreTickEvent(client));
+    }
+
+    public void afterTick(Minecraft client) {
+        get(RotationsModule.class).capture(client);
+        get(ClickGuiModule.class).tickAnimations();
+    }
+
+    @EventHandler(priority = 140)
+    private void onSlotReset(PreTickEvent event) {
+        SlotSelection.resetForInventory(event.client().player == null ? null : event.client().player.getInventory());
+    }
+
+    @EventHandler(priority = 230)
+    private void onBinds(PreTickEvent event) {
+        handleBinds(event.client());
+    }
+
+    public void register(Module module) {
+        for (Module existing : modules) {
+            if (existing.name().equalsIgnoreCase(module.name())) {
+                return;
+            }
+        }
+        modules.add(module);
+        modulesByClass.put(module.getClass(), module);
+        modulesSnapshot = List.copyOf(modules);
+        if (module.alwaysListening()) SaturnClient.EVENTS.subscribe(module);
+    }
+
+    public List<Module> modules() {
+        return modulesSnapshot;
+    }
+
+    public void notifyToggle(Module module, boolean enabled) {
+        if (!initialized || modulesByClass.get(module.getClass()) != module) return;
+        SaturnClient.EVENTS.post(new ModuleToggleEvent(module, enabled));
+    }
+
+    public void handleBinds(Minecraft client) {
+        for (Module module : modulesSnapshot) {
+            BindState state = bindStates.computeIfAbsent(module, ignored -> new BindState());
+            int key = module.bind().get();
+            boolean pressed = module.bind().isDown();
+            BindModeSetting.Mode mode = module.bindMode().get();
+            updateBind(module, state, key, mode, pressed, canUseBind(client, module));
+        }
+    }
+
+    private static boolean canUseBind(Minecraft client, Module module) {
+        if (!client.getWindow().isFocused()) {
+            return false;
+        }
+        var screen = client.gui.screen();
+        if (screen == null) {
+            return true;
+        }
+        if (module instanceof ClickGuiModule gui) {
+            return !gui.isBinding() && !gui.isTyping() && (module.isEnabled() || gui.canOpenOver(screen));
+        }
+        ClickGuiModule clickGui = SaturnClient.MODULES.get(ClickGuiModule.class);
+        if (clickGui.isBinding() || clickGui.isTyping()) {
+            return false;
+        }
+        return !(screen instanceof ChatScreen
+                || screen instanceof AbstractSignEditScreen || screen instanceof BookEditScreen
+                || screen.getFocused() instanceof EditBox);
+    }
+
+    private static void updateBind(Module module, BindState state, int key,
+                                   BindModeSetting.Mode mode, boolean pressed, boolean canUseBind) {
+        if (state.key != key || state.mode != mode) {
+            if (state.holdingBind) {
+                module.setEnabled(false);
+            }
+            state.holdingBind = false;
+            state.key = key;
+            state.mode = mode;
+            state.pressed = pressed;
+            return;
+        }
+        if (mode == BindModeSetting.Mode.HOLD) {
+            if (state.holdingBind && (!pressed || !Minecraft.getInstance().getWindow().isFocused())) {
+                state.holdingBind = false;
+                module.setEnabled(false);
+            } else if (canUseBind && pressed && !state.pressed) {
+                state.holdingBind = true;
+                module.setEnabled(true);
+            }
+        } else if (canUseBind && pressed && !state.pressed) {
+            module.toggle();
+        }
+        state.pressed = pressed;
+    }
+
+    private static class BindState {
+        int key = -1;
+        BindModeSetting.Mode mode = BindModeSetting.Mode.TOGGLE;
+        boolean pressed;
+        boolean holdingBind;
+    }
+
+    public void tick(Minecraft client) {
+        if (client.player == null) {
+            return;
+        }
+        for (Module module : modules) {
+            if (module.isEnabled()) {
+                module.tick(client);
+            }
+        }
+    }
+
+    public void tickInput(Minecraft client) {
+        if (client.player == null) {
+            return;
+        }
+        for (Module module : modulesSnapshot) {
+            if (module.isEnabled()) {
+                module.tickInput(client);
+            }
+        }
+    }
+}

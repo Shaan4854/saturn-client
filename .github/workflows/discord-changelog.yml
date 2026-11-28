@@ -1,0 +1,123 @@
+name: Discord Changelog
+
+on:
+  push:
+    branches:
+      - main
+  release:
+    types:
+      - published
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify webhook secret
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+            echo "::error::DISCORD_WEBHOOK_URL secret is missing"
+            exit 1
+          fi
+
+      - name: Send commit changelog
+        if: github.event_name == 'push'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EVENT_PATH: ${{ github.event_path }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          with open(os.environ["EVENT_PATH"], encoding="utf-8") as handle:
+              event = json.load(handle)
+
+          commits = event.get("commits", [])
+          lines = []
+          for commit in commits[:10]:
+              message = commit.get("message", "").splitlines()[0] if commit.get("message") else "(no message)"
+              author = commit.get("author", {}).get("username", "unknown")
+              lines.append("- [`{}`]({}) {} — {}".format(
+                  commit.get("id", "")[:7], commit.get("url", ""), message, author))
+
+          if len(commits) > 10:
+              lines.append("- …and {} more commit(s)".format(len(commits) - 10))
+
+          description = "\n".join(lines) or "No commits in this push."
+          if len(description) > 4096:
+              description = description[:4093] + "..."
+
+          payload = {
+              "embeds": [{
+                  "title": "Saturn Client — new commits",
+                  "url": event.get("compare"),
+                  "description": description,
+                  "color": 0x8B3DFF,
+                  "footer": {
+                      "text": event.get("repository", {}).get("full_name", "Saturn Client")
+                  },
+              }]
+          }
+
+          request = urllib.request.Request(
+              os.environ["DISCORD_WEBHOOK_URL"],
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=15) as response:
+              response.read()
+          PY
+
+      - name: Send release changelog
+        if: github.event_name == 'release'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          EVENT_PATH: ${{ github.event_path }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          with open(os.environ["EVENT_PATH"], encoding="utf-8") as handle:
+              event = json.load(handle)
+
+          release = event.get("release", {})
+          body = release.get("body") or "No release notes provided."
+          if len(body) > 4096:
+              body = body[:4093] + "..."
+
+          description = "\n".join([
+              "**Tag:** `{}`".format(release.get("tag_name", "unknown")),
+              "**Published by:** {}".format(release.get("author", {}).get("login", "unknown")),
+              "",
+              body,
+          ])
+
+          payload = {
+              "embeds": [{
+                  "title": "Saturn Client — {}".format(
+                      release.get("name") or release.get("tag_name") or "new release"),
+                  "url": release.get("html_url"),
+                  "description": description,
+                  "color": 0x8B3DFF,
+                  "footer": {"text": "New release published"},
+              }]
+          }
+
+          request = urllib.request.Request(
+              os.environ["DISCORD_WEBHOOK_URL"],
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=15) as response:
+              response.read()
+          PY

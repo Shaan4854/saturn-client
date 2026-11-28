@@ -1,12 +1,12 @@
 name: Bug report
-description: Something in Paradox is broken
+description: Something in Saturn Client is broken
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: input
     id: version
     attributes:
-      label: Paradox version
+      label: Saturn Client version
       placeholder: e.g. 1.0.0
     validations:
       required: true

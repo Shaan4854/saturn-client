@@ -1,15 +1,15 @@
 {
 	"schemaVersion": 1,
-	"id": "paradox",
+	"id": "saturnclient",
 	"version": "${version}",
-	"name": "Paradox",
-	"description": "ParadoxClient",
+	"name": "Saturn Client",
+	"description": "Saturn Client",
 	"license": "GPL-3.0-only",
-	"icon": "assets/paradox/icons/paradox-logo.png",
+	"icon": "assets/saturnclient/icons/saturn-logo.png",
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"cc.swelink.Paradox"
+			"dev.saturnclient.SaturnClient"
 		]
 	},
 	"depends": {
@@ -20,7 +20,7 @@
 	},
 	"mixins": [
 		{
-			"config": "paradox.client.mixins.json",
+			"config": "saturnclient.client.mixins.json",
 			"environment": "client"
 		}
 	]

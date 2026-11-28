@@ -1,30 +1,30 @@
 <div align="center">
 <p>
-    <img width="160" src="src/main/resources/assets/paradox/icons/paradox-logo.svg">
+    <img width="160" src="src/main/resources/assets/saturnclient/icons/saturn-logo.svg">
 </p>
 
-[Releases](https://github.com/swelink/Paradox/releases) |
-[Issues](https://github.com/swelink/Paradox/issues)
+[Releases](https://github.com/rhyssniffing-coder/saturn-client/releases) |
+[Issues](https://github.com/rhyssniffing-coder/saturn-client/issues)
 </div>
 
-Paradox is a free and open-source mixin-based utility client for Minecraft **26.3**, built on Fabric.
+Saturn Client is a free and open-source mixin-based utility client for Minecraft **26.3**, built on Fabric.
 
 ## Installation
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) 0.19.5 or newer for Minecraft 26.3.
 2. Put [Fabric API](https://modrinth.com/mod/fabric-api) in your `mods` folder.
-3. Download the latest `paradox-x.y.z.jar` from [Releases](https://github.com/swelink/Paradox/releases) and drop it in `mods`.
+3. Download the latest `saturn-client-x.y.z.jar` from [Releases](https://github.com/rhyssniffing-coder/saturn-client/releases) and drop it in `mods`.
 4. Launch the game with Java 25 or newer.
 
 Press **Right Shift** in game to open the ClickGUI.
 
 ## Issues
 
-Found a bug or missing a feature? Open an issue [here](https://github.com/swelink/Paradox/issues).
+Found a bug or missing a feature? Open an issue [here](https://github.com/rhyssniffing-coder/saturn-client/issues).
 
 ## License
 
-Paradox is licensed under the [GNU General Public License v3.0](LICENSE).
+Saturn Client is licensed under the [GNU General Public License v3.0](LICENSE).
 
 For those unfamiliar with it, here is a short summary. This is not legal advice.
 
@@ -34,24 +34,24 @@ For those unfamiliar with it, here is a short summary. This is not legal advice.
 - Share
 - Modify
 
-*If you distribute anything that uses code from Paradox:*
+*If you distribute anything that uses code from Saturn Client:*
 
-- **You must release its full source code under the GPL as well.** You can't use Paradox code, even partially, in a
+- **You must release its full source code under the GPL as well.** You can't use Saturn Client code, even partially, in a
   closed-source or obfuscated client.
 
 ## Setting up a Workspace
 
-Paradox uses Gradle and requires JDK 25.
+Saturn Client uses Gradle and requires JDK 25.
 
-1. Clone the repository using `git clone https://github.com/swelink/Paradox`.
-2. CD into the local repository. (`cd Paradox`)
+1. Clone the repository using `git clone https://github.com/rhyssniffing-coder/saturn-client.git`.
+2. CD into the local repository. (`cd saturn-client`)
 3. Open the folder as a Gradle project in your preferred IDE.
 4. Build the jar with `./gradlew build`. It ends up in `build/libs/`.
 5. Run the client with `./gradlew runClient`.
 
 ## Mixins
 
-Paradox uses [Mixin](https://github.com/SpongePowered/Mixin/wiki) to inject its code into Minecraft at runtime, so none
+Saturn Client uses [Mixin](https://github.com/SpongePowered/Mixin/wiki) to inject its code into Minecraft at runtime, so none
 of Mojang's code is shipped with the client.
 
 ## Contributing
