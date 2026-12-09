@@ -32,6 +32,7 @@ public class SaturnClient implements ClientModInitializer {
         SaturnSounds.registerAll();
         UpdateChecker.start();
         MODULES.init();
+        if (SelfTest.active()) SelfTest.register();
         CONFIGS.init();
         FRIENDS.init();
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> CONFIGS.loadAutosave());
