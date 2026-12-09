@@ -452,8 +452,8 @@ public final class GrimSpeed extends SpeedMode {
         boxes.add(box);
         boxes.add(box.move(entity.oldPosition().subtract(position)));
         var interpolation = entity.getInterpolation();
-        if (interpolation != null && interpolation.hasActiveInterpolation() && interpolation.target() != null) {
-            boxes.add(box.move(interpolation.target().position().subtract(position)));
+        if (interpolation != null && interpolation.hasActiveInterpolation() && interpolation.position() != null) {
+            boxes.add(box.move(interpolation.position().subtract(position)));
         }
         return boxes;
     }

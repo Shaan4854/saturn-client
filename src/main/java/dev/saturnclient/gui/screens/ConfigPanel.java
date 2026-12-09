@@ -77,7 +77,7 @@ public final class ConfigPanel {
     }
 
     public ConfigPanel(Minecraft client) {
-        name = new EditBox(client.font, Component.literal("New config"));
+        name = new EditBox(client.font, 0, 0, 100, 20, Component.literal("New config"));
         name.setMaxLength(64);
         name.setResponder(text::changed);
         refresh();

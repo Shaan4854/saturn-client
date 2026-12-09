@@ -15,6 +15,8 @@ public record Rotation(float yaw, float pitch) {
     }
 
     public Vec3 direction() {
-        return Entity.calculateViewVector(pitch, yaw);
+        float f = pitch * 0.017453292F;
+        float g = -yaw * 0.017453292F;
+        return new Vec3(Math.sin(g) * Math.cos(f), -Math.sin(f), Math.cos(g) * Math.cos(f));
     }
 }

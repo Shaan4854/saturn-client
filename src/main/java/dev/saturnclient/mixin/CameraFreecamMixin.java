@@ -29,7 +29,7 @@ public abstract class CameraFreecamMixin {
         if (!module.active()) return;
         var camera = (Camera) (Object) this;
         setRotation(module.yaw(), module.pitch());
-        setPosition(module.position(camera.getCameraEntityPartialTicks(tracker)));
+        setPosition(module.position(tracker.getGameTimeDeltaPartialTick(true)));
         detached = true;
     }
 }

@@ -349,7 +349,7 @@ public final class BedMacroModule extends Module {
         // MC 26.3 replaced DimensionType.bedWorks() with the BED_RULE environment attribute.
         BedRule rule = client.level.dimensionType().attributes()
                 .applyModifier(EnvironmentAttributes.BED_RULE, EnvironmentAttributes.BED_RULE.defaultValue());
-        return !rule.destroyOnUse();
+        return !rule.explodes();
     }
 
     private boolean ownsSelection(Minecraft client) {

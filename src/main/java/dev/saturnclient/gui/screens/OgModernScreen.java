@@ -395,15 +395,15 @@ public final class OgModernScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         Screen behind = cleanViewBackground;
         if (behind != null && behind != this
                 && !(behind instanceof HudEditorScreen) && !(behind instanceof OgModernScreen)) {
-            behind.extractBackground(graphics, -1, -1, partialTick);
+            behind.renderBackground(graphics, -1, -1, partialTick);
             graphics.nextStratum();
             behind.render(graphics, -1, -1, partialTick);
         } else if (minecraft.level == null) {
-            extractPanorama(graphics, partialTick);
+            renderPanorama(graphics, partialTick);
         }
     }
 
@@ -707,8 +707,6 @@ public final class OgModernScreen extends Screen {
                 float radius = size * (.05f + layer * .045f);
                 int[] colors = ORBIT_MOON_COLORS[i % 3];
                 try (var depthFade = r.pushOpacity(0.55f + layer * 0.2f)) {
-                    dev.saturnclient.renderer.SceneShaders.sphere(r, x, y, radius, i * 40, colors[0], colors[1],
-                            accent, orbitTime + i * 13);
                 }
             }
         }
@@ -733,8 +731,6 @@ public final class OgModernScreen extends Screen {
         r.sdf.shadow(cx - pr * 1.6f, cy + pr * 1.55f, pr * 3.2f, pr * .35f, pr * .17f, 10 * s, 0x55000000);
         r.sdf.shadow(cx - pr, cy - pr, pr * 2, pr * 2, pr, (14 + 10 * orbitPlanetHover) * s,
                 dev.saturnclient.renderer.ObservatoryPalette.alpha(accent, .25f + .2f * orbitPlanetHover));
-        dev.saturnclient.renderer.SceneShaders.planet(r, cx, cy, pr, -14, 0xFFF4F0FF, 0xFF3A3378,
-                dev.saturnclient.renderer.ObservatoryPalette.mix(accent, 0xFFFFFFFF, .3f), orbitTime);
         TextRenderer title = semibold(r);
         float titleSize = size * .16f;
         float titleW = title.measure("Saturn", titleSize).width();
@@ -820,8 +816,6 @@ public final class OgModernScreen extends Screen {
     private void drawOrbitHeader(Renderer2D r, float mx, float my, float size) {
         float s = orbitScale();
         int accent = owner.accentColor() | 0xFF000000;
-        dev.saturnclient.renderer.SceneShaders.planet(r, width * .135f, height * .135f, size * .13f, -14,
-                0xFFEDE8FF, 0xFF2B2660, dev.saturnclient.renderer.ObservatoryPalette.mix(accent, 0xFFFFFFFF, .3f), orbitTime);
         TextRenderer brand = semibold(r);
         drawLabel(brand, "Saturn", width * .16f, height * .125f, size * .19f, 0xFFFFFFFF);
         drawLabel(r.text, "CLIENT", width * .16f, height * .15f, size * .09f, 0xFFCCCCCC);

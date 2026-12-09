@@ -268,10 +268,10 @@ public final class PearlGrapplerModule extends Module {
 
     private static AABB latestBox(Player target) {
         var interpolation = target.getInterpolation();
-        if (interpolation == null || !interpolation.hasActiveInterpolation() || interpolation.target() == null) {
+        if (interpolation == null || !interpolation.hasActiveInterpolation() || interpolation.position() == null) {
             return target.getBoundingBox();
         }
-        var offset = interpolation.target().position().subtract(target.position());
+        var offset = interpolation.position().subtract(target.position());
         return target.getBoundingBox().move(offset);
     }
 

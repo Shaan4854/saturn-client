@@ -112,8 +112,8 @@ public final class TargetStrafeModule extends Module {
 
     private void track(LocalPlayer player, Player target) {
         var interpolation = target.getInterpolation();
-        Vec3 latest = interpolation != null && interpolation.hasActiveInterpolation() && interpolation.target() != null
-                ? interpolation.target().position() : target.position();
+        Vec3 latest = interpolation != null && interpolation.hasActiveInterpolation() && interpolation.position() != null
+                ? interpolation.position() : target.position();
         if (target != trackedTarget || player.tickCount != trackedTick + 1) {
             trackedTarget = target;
             trackedCount = 0;

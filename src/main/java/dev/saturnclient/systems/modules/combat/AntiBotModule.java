@@ -137,7 +137,7 @@ public final class AntiBotModule extends Module {
         if (!ready(Minecraft.getInstance()) || !packet.hasPosition()) return;
         if (!(packet.getEntity(level) instanceof Player player)) return;
         var codec = player.getPositionCodec();
-        double rise = packet.getPositionDelta().decode(codec).endPosition().y - codec.getBase().y;
+        double rise = codec.decode(packet.getXa(), packet.getYa(), packet.getZa()).y - codec.getBase().y;
         tracker.landed(player.getId(), player.getUUID(), packet.isOnGround(), rise > 1.0e-7);
     }
 

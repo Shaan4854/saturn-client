@@ -72,8 +72,8 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        if (minecraft.level == null) extractPanorama(graphics, partialTick);
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        if (minecraft.level == null) renderPanorama(graphics, partialTick);
     }
 
     public static void drawGrid(Minecraft client, GuiGraphics graphics) {

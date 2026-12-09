@@ -111,7 +111,7 @@ public final class FastPlaceModule extends Module {
             }
             var label = String.format(Locale.ROOT, "FastPlace %s %d, %d, %d",
                     trace.valid() ? "OK" : "BLOCKED", trace.block().getX(), trace.block().getY(), trace.block().getZ());
-            graphics.text(client.font, label, 6, 6, color, true);
+            graphics.drawString(client.font, label, 6, 6, color, true);
         } finally {
             pose.popMatrix();
         }

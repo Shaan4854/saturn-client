@@ -25,7 +25,7 @@ public abstract class ConnectionFakePlayerMixin {
             var client = Minecraft.getInstance();
             if (client.isSameThread()) module.hit(client);
             ci.cancel();
-        } else if (packet instanceof ServerboundInteractPacket interact && module.isFake(interact.entityId())) {
+        } else if (packet instanceof ServerboundInteractPacket interact && module.isFake(dev.saturnclient.compat.Compat.attackTarget(interact))) {
             ci.cancel();
         }
     }

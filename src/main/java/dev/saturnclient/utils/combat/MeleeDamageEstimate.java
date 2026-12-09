@@ -33,7 +33,7 @@ public final class MeleeDamageEstimate {
         float charge = attacker.getAttackStrengthScale(0.5f);
         float base = (float) attacker.getAttributeValue(Attributes.ATTACK_DAMAGE);
         float damage = base * (0.2f + charge * charge * 0.8f);
-        var source = weapon.getDamageSource(attacker);
+        var source = weapon.getDamageSource(attacker, () -> attacker.damageSources().playerAttack(attacker));
         damage += weapon.getItem().getAttackDamageBonus(target, damage, source);
         if (charge > 0.9f && attacker.fallDistance > 0 && !attacker.onGround() && !attacker.onClimbable()
                 && !attacker.isInWater() && !attacker.isMobilityRestricted() && !attacker.isPassenger()
@@ -43,7 +43,7 @@ public final class MeleeDamageEstimate {
         if (target.isBlocking()) {
             ItemStack shield = target.getItemBlockingWith();
             var blocking = shield.get(DataComponents.BLOCKS_ATTACKS);
-            if (blocking != null && !blocking.bypassedBy().map(types -> types.contains(source.typeHolder())).orElse(false)) {
+            if (blocking != null && !blocking.bypassedBy().map(tag -> source.is(tag)).orElse(false)) {
                 double angle = ShieldBlockUtils.horizontalAngle(target.position(), target.getYHeadRot(), attacker.position());
                 damage -= blocking.resolveBlockedDamage(source, damage, angle);
             }

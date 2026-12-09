@@ -97,8 +97,8 @@ public final class InventoryHudModule extends Module implements PlacedHudElement
                         pose.scale(itemScale * pixelRatio);
                         pose.translate(-ITEM_SIZE / 2, -ITEM_SIZE / 2);
                     }
-                    graphics.item(client.player, stack, 0, 0, i);
-                    graphics.itemDecorations(client.font, stack, 0, 0);
+                    graphics.renderItem(client.player, stack, 0, 0, i);
+                    graphics.renderItemDecorations(client.font, stack, 0, 0);
                     pose.popMatrix();
                 }
             }

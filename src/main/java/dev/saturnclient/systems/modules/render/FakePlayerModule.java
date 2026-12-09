@@ -72,7 +72,7 @@ public final class FakePlayerModule extends Module {
     public void hit(Minecraft client) {
         var player = client.player;
         if (fake == null || player == null) return;
-        if (fake.getInvulnerableTime() > 10) {
+        if (fake.invulnerableTime > 10) {
             sound(SoundEvents.PLAYER_ATTACK_NODAMAGE);
             return;
         }
@@ -95,7 +95,7 @@ public final class FakePlayerModule extends Module {
         }
         sound(critical ? SoundEvents.PLAYER_ATTACK_CRIT : strong ? SoundEvents.PLAYER_ATTACK_STRONG : SoundEvents.PLAYER_ATTACK_WEAK);
         sound(SoundEvents.PLAYER_HURT);
-        fake.setInvulnerableTime(20);
+        fake.invulnerableTime = 20;
         fake.handleDamageEvent(level.damageSources().playerAttack(player));
         float health = fake.getHealth() - damage;
         if (health <= 0) {

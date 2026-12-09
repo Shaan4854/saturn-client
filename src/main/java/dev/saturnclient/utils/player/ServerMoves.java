@@ -72,7 +72,7 @@ public final class ServerMoves {
 
     public synchronized void sent(Packet<?> packet) {
         if (packet instanceof ServerboundAcceptTeleportationPacket confirm) {
-            if (awaiting && confirm.id() == teleportId) awaiting = false;
+            if (awaiting && confirm.getId() == teleportId) awaiting = false;
         } else if (packet instanceof ServerboundMovePlayerPacket move) {
             moved(move);
         }

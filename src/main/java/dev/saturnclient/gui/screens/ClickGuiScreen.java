@@ -16,7 +16,6 @@ import dev.saturnclient.renderer.SaturnStyle;
 import dev.saturnclient.renderer.SpringAnimation;
 import dev.saturnclient.renderer.TextRenderer;
 import dev.saturnclient.renderer.UiScale;
-import dev.saturnclient.renderer.UniformGuiFade;
 import dev.saturnclient.settings.ActionSetting;
 import dev.saturnclient.settings.BindModeSetting;
 import dev.saturnclient.settings.BindSetting;
@@ -181,7 +180,7 @@ public class ClickGuiScreen extends Screen {
         if (configPanel == null) configPanel = new ConfigPanel(minecraft);
         else configPanel.refresh();
         if (sliderInput == null) {
-            sliderInput = new EditBox(minecraft.font, Component.literal("Slider value"));
+            sliderInput = new EditBox(minecraft.font, 0, 0, 100, 20, Component.literal("Slider value"));
             // Long enough for a Discord application ID (18-19 digits).
             sliderInput.setMaxLength(64);
         }
@@ -243,14 +242,14 @@ public class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         Screen behind = screenBehind();
         if (behind != null) {
-            behind.extractBackground(graphics, -1, -1, partialTick);
+            behind.renderBackground(graphics, -1, -1, partialTick);
             graphics.nextStratum();
             behind.render(graphics, -1, -1, partialTick);
         } else if (minecraft.level == null) {
-            extractPanorama(graphics, partialTick);
+            renderPanorama(graphics, partialTick);
         }
     }
 
@@ -299,7 +298,6 @@ public class ClickGuiScreen extends Screen {
 
         Panel hoveredPanel = panelAt(x, y);
         graphics.nextStratum();
-        UniformGuiFade.begin(graphics, windowOpacity());
 
         graphics.nextStratum();
         graphics.pose().pushMatrix();
@@ -319,7 +317,6 @@ public class ClickGuiScreen extends Screen {
         } finally {
             graphics.pose().popMatrix();
         }
-        UniformGuiFade.end(graphics);
     }
 
     private float guiMouseX(double x) {

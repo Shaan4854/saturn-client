@@ -141,14 +141,14 @@ public final class BacktrackModule extends Module {
                 || packet instanceof ClientboundRotateHeadPacket rotation && rotation.getEntity(packets.level()) == target
                 || packet instanceof ClientboundEntityPositionSyncPacket position && position.id() == target.getId()
                 || packet instanceof ClientboundTeleportEntityPacket teleport && teleport.id() == target.getId()
-                || packet instanceof ClientboundSetEntityMotionPacket motion && motion.id() == target.getId();
+                || packet instanceof ClientboundSetEntityMotionPacket motion && motion.getId() == target.getId();
     }
 
     private void track(Packet<?> packet) {
         if (packet instanceof ClientboundMoveEntityPacket move && move.hasPosition()) {
-            serverPosition.setBase(move.getPositionDelta().decode(serverPosition).endPosition());
+            serverPosition.setBase(serverPosition.decode(move.getXa(), move.getYa(), move.getZa()));
         } else if (packet instanceof ClientboundEntityPositionSyncPacket position) {
-            serverPosition.setBase(position.position().endPosition());
+            serverPosition.setBase(position.values().position());
         } else if (packet instanceof ClientboundTeleportEntityPacket teleport) {
             var current = new PositionMoveRotation(serverPosition.getBase(), target.getDeltaMovement(), target.getYRot(), target.getXRot());
             serverPosition.setBase(PositionMoveRotation.calculateAbsolute(current, teleport.change(), teleport.relatives()).position());

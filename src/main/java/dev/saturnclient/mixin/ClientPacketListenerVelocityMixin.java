@@ -25,7 +25,7 @@ public abstract class ClientPacketListenerVelocityMixin {
             cancellable = true)
     private void saturn$cancelMotion(ClientboundSetEntityMotionPacket packet, CallbackInfo ci) {
         var player = Minecraft.getInstance().player;
-        if (player != null && packet.id() == player.getId() && SaturnClient.MODULES.get(VelocityModule.class).cancelMotion()) {
+        if (player != null && packet.getId() == player.getId() && SaturnClient.MODULES.get(VelocityModule.class).cancelMotion()) {
             ci.cancel();
         }
     }
@@ -34,7 +34,7 @@ public abstract class ClientPacketListenerVelocityMixin {
             target = "Lnet/minecraft/network/protocol/game/ClientboundSetEntityMotionPacket;movement()Lnet/minecraft/world/phys/Vec3;"))
     private Vec3 saturn$motion(Vec3 movement, ClientboundSetEntityMotionPacket packet) {
         var player = Minecraft.getInstance().player;
-        return player == null || packet.id() != player.getId() ? movement : SaturnClient.MODULES.get(VelocityModule.class).motion(player, movement);
+        return player == null || packet.getId() != player.getId() ? movement : SaturnClient.MODULES.get(VelocityModule.class).motion(player, movement);
     }
 
     @ModifyExpressionValue(method = "handleExplosion", at = @At(value = "INVOKE",

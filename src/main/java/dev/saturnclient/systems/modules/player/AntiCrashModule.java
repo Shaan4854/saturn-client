@@ -59,7 +59,7 @@ public final class AntiCrashModule extends Module {
         }
         if (packet instanceof ClientboundPlayerChatPacket chat) {
             return chat.body().content().length() > limit
-                    || length(chat.unsignedContent().orElse(null)) > limit;
+                    || length(chat.unsignedContent()) > limit;
         }
         return false;
     }

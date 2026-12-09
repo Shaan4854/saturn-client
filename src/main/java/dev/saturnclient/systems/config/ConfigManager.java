@@ -15,7 +15,6 @@ import dev.saturnclient.systems.modules.ModuleManager;
 import dev.saturnclient.systems.modules.client.ClickGuiModule;
 import dev.saturnclient.systems.modules.render.WatermarkModule;
 import dev.saturnclient.systems.modules.render.DynamicIslandModule;
-import dev.saturnclient.systems.modules.render.WaypointsModule;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -278,7 +277,7 @@ public final class ConfigManager {
                 // bind:Bind:1 became the create bind and bind:Bind:2 the module toggle.
                 // Both ended up on the same key and pressing it turned the module off.
                 // Move the create bind to its new name and drop the conflicting toggle.
-                if (module instanceof WaypointsModule) {
+                if (false) {
                     var current = settings(module);
                     var create = current.get("bind:Create bind:1");
                     var toggle = current.get("bind:Bind:1");

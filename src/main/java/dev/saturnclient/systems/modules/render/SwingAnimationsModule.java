@@ -33,7 +33,7 @@ public final class SwingAnimationsModule extends Module {
 
     public boolean customizes(InteractionHand hand, ItemStack item) {
         if (!isEnabled() || hand != InteractionHand.MAIN_HAND || onlySwords.get() && !item.is(ItemTags.SWORDS)
-                || item.getAttackAnimation().type() != SwingAnimationType.WHACK) return false;
+                || item.getSwingAnimation().type() != SwingAnimationType.WHACK) return false;
         if (!onlyKillAura.get()) return true;
         var aura = SaturnClient.MODULES.get(KillauraModule.class);
         return aura.isEnabled() && aura.target(Minecraft.getInstance()) != null;

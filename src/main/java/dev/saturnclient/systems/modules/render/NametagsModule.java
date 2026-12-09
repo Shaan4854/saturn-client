@@ -201,7 +201,7 @@ public final class NametagsModule extends Module {
             pose.pushMatrix();
             pose.translate(left + PADDING, -HEIGHT + (HEIGHT - ICON_SIZE) / 2);
             pose.scale(ICON_SIZE / 16f);
-            graphics.fakeItem(icon, 0, 0);
+            graphics.renderFakeItem(icon, 0, 0);
             pose.popMatrix();
         } finally {
             pose.popMatrix();

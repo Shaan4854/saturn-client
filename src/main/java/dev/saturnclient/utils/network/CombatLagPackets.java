@@ -30,8 +30,8 @@ public final class CombatLagPackets {
         if (player == null) return false;
         return packet instanceof ClientboundHurtAnimationPacket hurt && hurt.id() == player.getId()
                 || packet instanceof ClientboundSetHealthPacket health && health.getHealth() < player.getHealth()
-                || packet instanceof ClientboundSetEntityMotionPacket motion && motion.id() == player.getId()
-                && motion.movement().lengthSqr() > 0
+                || packet instanceof ClientboundSetEntityMotionPacket motion && motion.getId() == player.getId()
+                && motion.getMovement().lengthSqr() > 0
                 || packet instanceof ClientboundExplodePacket explosion
                 && explosion.playerKnockback().filter(knockback -> knockback.lengthSqr() > 0).isPresent();
     }

@@ -31,7 +31,7 @@ public final class ShieldBlockUtils {
             return false;
         }
         var source = attacker.damageSources().playerAttack(attacker);
-        if (blocking.bypassedBy().map(types -> types.contains(source.typeHolder())).orElse(false)) {
+        if (blocking.bypassedBy().map(tag -> source.is(tag)).orElse(false)) {
             return false;
         }
         var serverPosition = SaturnClient.MODULES.get(KnockbackDelayModule.class).serverPosition(target.getId());
@@ -45,8 +45,8 @@ public final class ShieldBlockUtils {
 
     private static Vec3 latestPosition(Player target) {
         var interpolation = target.getInterpolation();
-        if (interpolation != null && interpolation.hasActiveInterpolation() && interpolation.target() != null) {
-            return interpolation.target().position();
+        if (interpolation != null && interpolation.hasActiveInterpolation() && interpolation.position() != null) {
+            return interpolation.position();
         }
         return target.position();
     }

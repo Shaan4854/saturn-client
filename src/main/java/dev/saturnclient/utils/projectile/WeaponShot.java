@@ -56,7 +56,7 @@ public record WeaponShot(double speed, double gravity, boolean bow) {
             var stack = player.getItemInHand(hand);
             if (!(stack.getItem() instanceof CrossbowItem) || !CrossbowItem.isCharged(stack)) continue;
             return stack.getOrDefault(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.EMPTY)
-                    .itemCopies().findFirst().orElse(ItemStack.EMPTY);
+                    .getItems().stream().findFirst().orElse(ItemStack.EMPTY);
         }
         return ItemStack.EMPTY;
     }

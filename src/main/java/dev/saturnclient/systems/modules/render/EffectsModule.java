@@ -166,7 +166,7 @@ public final class EffectsModule extends Module implements PlacedHudElement {
                             pose.translate(-ICON_SIZE / 2, -ICON_SIZE / 2);
                         }
                         try {
-                            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Hud.getMobEffectSprite(row.effect().getEffect()),
+                            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, net.minecraft.client.gui.Gui.getMobEffectSprite(row.effect().getEffect()),
                                     0, 0, (int) ICON_SIZE, (int) ICON_SIZE,
                                     SaturnStyle.alpha(SaturnStyle.text(), Math.round(opacity * reveal * 255)));
                         } finally {

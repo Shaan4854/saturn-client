@@ -98,8 +98,8 @@ public final class ElytraBoostModule extends Module {
     public void sent(Packet<?> packet) {
         if (packet instanceof ServerboundUseItemPacket use) {
             usedItem = true;
-            useYaw = use.yRot();
-            usePitch = use.xRot();
+            useYaw = use.getYRot();
+            usePitch = use.getXRot();
         } else if (packet instanceof ServerboundMovePlayerPacket) {
             usedItem = false;
         }

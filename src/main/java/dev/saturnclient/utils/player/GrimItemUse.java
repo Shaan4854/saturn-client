@@ -97,7 +97,7 @@ public final class GrimItemUse {
 
     public synchronized void sent(Packet<?> packet) {
         if (packet instanceof ServerboundPongPacket pong) answer(pong.getId());
-        else if (packet instanceof ServerboundUseItemPacket use) used(use.hand());
+        else if (packet instanceof ServerboundUseItemPacket use) used(use.getHand());
         else if (packet instanceof ServerboundPlayerActionPacket action
                 && action.getAction() == ServerboundPlayerActionPacket.Action.RELEASE_USE_ITEM) {
             slowed = false;

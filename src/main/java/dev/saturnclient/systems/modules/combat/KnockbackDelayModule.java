@@ -132,10 +132,10 @@ public final class KnockbackDelayModule extends Module {
     private void track(Packet<?> packet) {
         if (packet instanceof ClientboundMoveEntityPacket move && move.hasPosition()) {
             var codec = codec(move.getEntity(packets.level()));
-            if (codec != null) codec.setBase(move.getPositionDelta().decode(codec).endPosition());
+            if (codec != null) codec.setBase(codec.decode(move.getXa(), move.getYa(), move.getZa()));
         } else if (packet instanceof ClientboundEntityPositionSyncPacket position) {
             var codec = codec(packets.level().getEntity(position.id()));
-            if (codec != null) codec.setBase(position.position().endPosition());
+            if (codec != null) codec.setBase(position.values().position());
         } else if (packet instanceof ClientboundTeleportEntityPacket teleport) {
             var entity = packets.level().getEntity(teleport.id());
             var codec = codec(entity);

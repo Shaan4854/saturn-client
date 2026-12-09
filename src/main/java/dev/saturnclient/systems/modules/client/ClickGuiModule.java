@@ -67,11 +67,11 @@ public class ClickGuiModule extends Module {
 
     public void openHudEditor() {
         var gui = Minecraft.getInstance().gui;
-        var current = screen;
+        var current = Minecraft.getInstance().screen;
         if (current == ogScreen) {
             ogScreen.openHudEditor();
         } else if (!(current instanceof HudEditorScreen)) {
-            setScreen(new HudEditorScreen(SaturnClient.MODULES, this::accentColor,
+            Minecraft.getInstance().setScreen(new HudEditorScreen(SaturnClient.MODULES, this::accentColor,
                     current != null && restorable(current) ? current : null, false));
         }
     }
@@ -79,7 +79,7 @@ public class ClickGuiModule extends Module {
     @Override
     protected void onEnable() {
         var gui = Minecraft.getInstance().gui;
-        var current = screen;
+        var current = Minecraft.getInstance().screen;
         if (current instanceof HudEditorScreen editor && !returning) {
             setEnabled(false);
             editor.exit();
@@ -91,7 +91,7 @@ public class ClickGuiModule extends Module {
         } else if (current != ogScreen) {
             prepare(ogScreen, restorable(current) ? current : null, false);
         }
-        setScreen(ogScreen);
+        Minecraft.getInstance().setScreen(ogScreen);
     }
 
     private static void prepare(OgModernScreen target, Screen behind, boolean carry) {
@@ -114,7 +114,7 @@ public class ClickGuiModule extends Module {
     @Override
     protected void onDisable() {
         var gui = Minecraft.getInstance().gui;
-        if (ogScreen.isOpen() && screen == ogScreen) {
+        if (ogScreen.isOpen() && Minecraft.getInstance().screen == ogScreen) {
             ogScreen.onClose();
         }
     }
