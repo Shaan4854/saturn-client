@@ -6,7 +6,7 @@ import dev.saturnclient.renderer.MenuBackdrop;
 import dev.saturnclient.systems.modules.client.CinematicMenuModule;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 
@@ -26,23 +26,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(TitleScreen.class)
 public abstract class TitleScreenMixin {
     private static final String EXTRACT =
-            "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V";
+            "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V";
     private static final String EXTRACT_PANORAMA =
-            "Lnet/minecraft/client/gui/screens/TitleScreen;extractPanorama(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V";
+            "Lnet/minecraft/client/gui/screens/TitleScreen;extractPanorama(Lnet/minecraft/client/gui/GuiGraphics;F)V";
     private static final String SUPER_EXTRACT =
-            "Lnet/minecraft/client/gui/screens/Screen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V";
+            "Lnet/minecraft/client/gui/screens/Screen;render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V";
     private static final String DRAW_TEXT =
-            "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Ljava/lang/String;III)V";
+            "Lnet/minecraft/client/gui/GuiGraphics;text(Lnet/minecraft/client/gui/Font;Ljava/lang/String;III)V";
     private static final String REALMS_NOTIFICATIONS =
-            "Lcom/mojang/realmsclient/gui/screens/RealmsNotificationsScreen;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V";
+            "Lcom/mojang/realmsclient/gui/screens/RealmsNotificationsScreen;render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V";
 
     /**
      * Draws the cinematic scene over the panorama but before the widget list,
-     * leaving the vanilla Screen.extractRenderState call reachable for Essential.
+     * leaving the vanilla Screen.render call reachable for Essential.
      */
     @Inject(method = EXTRACT,
             at = @At(value = "INVOKE", target = EXTRACT_PANORAMA, shift = At.Shift.AFTER))
-    private void saturn$drawMenu(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick,
+    private void saturn$drawMenu(GuiGraphics graphics, int mouseX, int mouseY, float partialTick,
                                  CallbackInfo ci) {
         if (customMenu()) {
             CinematicMenuRenderer.render((TitleScreen) (Object) this, graphics, mouseX, mouseY);
@@ -55,7 +55,7 @@ public abstract class TitleScreenMixin {
     /** Ends the suppression as soon as the vanilla widget list has been extracted. */
     @Inject(method = EXTRACT,
             at = @At(value = "INVOKE", target = SUPER_EXTRACT, shift = At.Shift.AFTER))
-    private void saturn$endVanillaSuppression(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
+    private void saturn$endVanillaSuppression(GuiGraphics graphics, int mouseX, int mouseY,
                                                float partialTick, CallbackInfo ci) {
         CinematicMenuRenderer.endVanillaSuppression();
     }
@@ -63,7 +63,7 @@ public abstract class TitleScreenMixin {
     /** The vanilla version line would sit on top of the custom artwork. */
     @Inject(method = EXTRACT,
             at = @At(value = "INVOKE", target = DRAW_TEXT), cancellable = true)
-    private void saturn$hideVersionText(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick,
+    private void saturn$hideVersionText(GuiGraphics graphics, int mouseX, int mouseY, float partialTick,
                                         CallbackInfo ci) {
         if (customMenu()) ci.cancel();
     }
@@ -71,7 +71,7 @@ public abstract class TitleScreenMixin {
     /** Realms notices would overwrite the lower scene and are not part of the custom menu. */
     @Inject(method = EXTRACT,
             at = @At(value = "INVOKE", target = REALMS_NOTIFICATIONS), cancellable = true, require = 0)
-    private void saturn$hideRealmsNotices(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick,
+    private void saturn$hideRealmsNotices(GuiGraphics graphics, int mouseX, int mouseY, float partialTick,
                                           CallbackInfo ci) {
         if (customMenu()) ci.cancel();
     }
@@ -92,7 +92,7 @@ public abstract class TitleScreenMixin {
     /** The vanilla Mojang logo would sit on top of the Saturn Client mark. */
     @ModifyArg(method = EXTRACT,
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/components/LogoRenderer;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IF)V"),
+                    target = "Lnet/minecraft/client/gui/components/LogoRenderer;render(Lnet/minecraft/client/gui/GuiGraphics;IF)V"),
             index = 2)
     private float saturn$hideLogo(float fade) {
         return MenuBackdrop.active() ? 0 : fade;
@@ -100,7 +100,7 @@ public abstract class TitleScreenMixin {
 
     @ModifyArg(method = EXTRACT,
             at = @At(value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/components/SplashRenderer;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;ILnet/minecraft/client/gui/Font;F)V"),
+                    target = "Lnet/minecraft/client/gui/components/SplashRenderer;render(Lnet/minecraft/client/gui/GuiGraphics;ILnet/minecraft/client/gui/Font;F)V"),
             index = 3)
     private float saturn$hideSplash(float fade) {
         return MenuBackdrop.active() ? 0 : fade;

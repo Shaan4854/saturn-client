@@ -175,7 +175,7 @@ public final class TargetStrafeModule extends Module {
 
     public Player ringTarget(Minecraft client) {
         if (!isEnabled() || !ring.get() || client.player == null || client.level == null
-                || client.gui.hud.isHidden()) return null;
+                || client.options.hideGui) return null;
         return SaturnClient.MODULES.get(KillauraModule.class).target(client);
     }
 

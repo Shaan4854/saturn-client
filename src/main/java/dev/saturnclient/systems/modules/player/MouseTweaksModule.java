@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 
 /** Inventory helpers: scroll to quick-move a slot, or drag to mass quick-move. */
@@ -46,7 +46,7 @@ public final class MouseTweaksModule extends Module {
     @Override
     public void tick(Minecraft client) {
         if (!dragTransfer.get() || client.player == null
-                || !(client.gui.screen() instanceof AbstractContainerScreen<?> container)) {
+                || !(client.screen instanceof AbstractContainerScreen<?> container)) {
             lastDragSlot = null;
             return;
         }
@@ -79,9 +79,9 @@ public final class MouseTweaksModule extends Module {
         if (slot == null || !slot.hasItem() || Minecraft.getInstance().gameMode == null) {
             return;
         }
-        // handleContainerInput wants the menu slot id (slot.index), not the
+        // handleInventoryMouseClick wants the menu slot id (slot.index), not the
         // index inside the underlying container.
-        Minecraft.getInstance().gameMode.handleContainerInput(
-                screen.getMenu().containerId, slot.index, 0, ContainerInput.QUICK_MOVE, Minecraft.getInstance().player);
+        Minecraft.getInstance().gameMode.handleInventoryMouseClick(
+                screen.getMenu().containerId, slot.index, 0, ClickType.QUICK_MOVE, Minecraft.getInstance().player);
     }
 }

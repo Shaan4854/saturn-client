@@ -12,7 +12,7 @@ import dev.saturnclient.utils.hud.HudPlacement;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -54,7 +54,7 @@ public final class HudEditorScreen extends Screen {
     }
 
     private static HudEditorScreen active() {
-        return Minecraft.getInstance().gui.screen() instanceof HudEditorScreen editor ? editor : null;
+        return Minecraft.getInstance().screen instanceof HudEditorScreen editor ? editor : null;
     }
 
     @Override
@@ -72,11 +72,11 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         if (minecraft.level == null) extractPanorama(graphics, partialTick);
     }
 
-    public static void drawGrid(Minecraft client, GuiGraphicsExtractor graphics) {
+    public static void drawGrid(Minecraft client, GuiGraphics graphics) {
         float scale = HudPlacement.scale(client);
         var viewport = GuiViewport.atScale(client, scale);
         float line = 1 / Math.max(client.getWindow().getGuiScale() * scale, 0.0001f);
@@ -99,11 +99,11 @@ public final class HudEditorScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         boolean overPanel = panelDragging || hudPanel.contains(mouseX, mouseY);
-        overlay.extractRenderState(graphics, overPanel ? -1 : mouseX, overPanel ? -1 : mouseY, partialTick);
+        overlay.render(graphics, overPanel ? -1 : mouseX, overPanel ? -1 : mouseY, partialTick);
         graphics.nextStratum();
-        hudPanel.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        hudPanel.render(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
@@ -175,7 +175,7 @@ public final class HudEditorScreen extends Screen {
 
     public void exit() {
         UiSounds.play(SaturnSounds.PANEL_CLOSE);
-        minecraft.gui.setScreen(returnTo);
+        minecraft.setScreen(returnTo);
     }
 
     @Override

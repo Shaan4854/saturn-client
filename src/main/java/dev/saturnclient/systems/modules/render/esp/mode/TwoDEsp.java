@@ -12,7 +12,7 @@ import dev.saturnclient.settings.PercentSetting;
 import dev.saturnclient.systems.modules.render.esp.EspModule;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.ARGB;
 
 import org.joml.Matrix4f;
@@ -51,12 +51,12 @@ public final class TwoDEsp extends EspMode {
     }
 
     @Override
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
+    public void render(Minecraft client, GuiGraphics graphics) {
         float delta = clock.nextDelta();
         if (animated.get()) {
             phase = (phase + delta * 0.45f) % 1f;
         }
-        var camera = client.gameRenderer.mainCamera();
+        var camera = client.gameRenderer.getMainCamera();
         var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
         float tick = client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         try (var renderer = new Renderer2D(graphics)) {

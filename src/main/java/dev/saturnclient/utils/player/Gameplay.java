@@ -14,7 +14,7 @@ public final class Gameplay {
     }
 
     public static boolean inMenu(Minecraft client) {
-        return client.gui.screen() != null || SaturnClient.MODULES.get(AutoTotemModule.class).silentBusy();
+        return client.screen != null || SaturnClient.MODULES.get(AutoTotemModule.class).silentBusy();
     }
 
     public static boolean canAct(Minecraft client) {

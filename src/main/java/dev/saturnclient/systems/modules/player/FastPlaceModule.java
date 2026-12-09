@@ -11,7 +11,7 @@ import dev.saturnclient.utils.hud.HudPlacement;
 import dev.saturnclient.utils.rotation.RotationRaycast;
 import dev.saturnclient.utils.world.BlockPlacement;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -82,9 +82,9 @@ public final class FastPlaceModule extends Module {
         trace = null;
     }
 
-    private void render(Minecraft client, GuiGraphicsExtractor graphics) {
+    private void render(Minecraft client, GuiGraphics graphics) {
         if (!isEnabled() || !debugTrace.get() || trace == null || client.player == null || client.level == null
-                || client.gui.hud.isHidden()) {
+                || client.options.hideGui) {
             return;
         }
         long age = (System.nanoTime() - trace.time()) / 1_000_000L;
@@ -92,7 +92,7 @@ public final class FastPlaceModule extends Module {
             trace = null;
             return;
         }
-        var camera = client.gameRenderer.mainCamera();
+        var camera = client.gameRenderer.getMainCamera();
         if (camera.isPanoramicMode()) return;
         float scale = HudPlacement.scale(client);
         float viewportWidth = graphics.guiWidth() / scale;

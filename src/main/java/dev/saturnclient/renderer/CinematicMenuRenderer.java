@@ -3,7 +3,7 @@ package dev.saturnclient.renderer;
 import dev.saturnclient.SaturnClient;
 import dev.saturnclient.systems.modules.client.CinematicMenuModule;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.SpriteIconButton;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -64,7 +64,7 @@ public final class CinematicMenuRenderer {
         return message != null && "Mods".equalsIgnoreCase(message.getString());
     }
 
-    public static void render(TitleScreen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    public static void render(TitleScreen screen, GuiGraphics graphics, int mouseX, int mouseY) {
         CinematicMenuModule module;
         try {
             module = dev.saturnclient.SaturnClient.MODULES.get(CinematicMenuModule.class);

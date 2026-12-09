@@ -18,7 +18,7 @@ import dev.saturnclient.utils.combat.Targets;
 import dev.saturnclient.utils.hud.HudPlacement;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AgeableMob;
@@ -178,10 +178,10 @@ public final class HealthIndicatorsModule extends Module {
         render(event.client(), event.graphics());
     }
 
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if (!isEnabled() || client.player == null || client.level == null || client.gui.hud.isHidden()) return;
+    public void render(Minecraft client, GuiGraphics graphics) {
+        if (!isEnabled() || client.player == null || client.level == null || client.options.hideGui) return;
         float delta = clock.nextDelta();
-        var camera = client.gameRenderer.mainCamera();
+        var camera = client.gameRenderer.getMainCamera();
         var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
         float partialTick = client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float scale = HudPlacement.scale(client);

@@ -36,7 +36,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.EntityHitResult;
@@ -408,9 +408,9 @@ public final class DiveMaceModule extends Module {
 
     private static boolean useHeld(Minecraft client, InteractionHand hand) {
         var player = client.player;
-        var animation = player.getItemInHand(hand).getInteractAnimation();
+        var animation = player.getItemInHand(hand).getSwingAnimation();
         if (!(client.gameMode.useItem(player, hand) instanceof InteractionResult.Success success)) return false;
-        if (success.swingSource() == InteractionResult.SwingSource.PREDICTED) player.swing(hand, animation, false);
+        if (success.swingSource() == InteractionResult.SwingSource.CLIENT) player.swing(hand, animation, false);
         player.itemUsed(hand);
         return true;
     }
@@ -452,7 +452,7 @@ public final class DiveMaceModule extends Module {
         int slot = InventoryUtils.findHotbar(inventory, wearingElytra ? DiveMaceModule::chestplate : DiveMaceModule::usable);
         if (slot < 0) return false;
         if (clickMode() && slot != inventory.getSelectedSlot() && quiet(player) && player.containerMenu == player.inventoryMenu) {
-            client.gameMode.handleContainerInput(player.inventoryMenu.containerId, CHEST_MENU_SLOT, slot, ContainerInput.SWAP, player);
+            client.gameMode.handleInventoryMouseClick(player.inventoryMenu.containerId, CHEST_MENU_SLOT, slot, ClickType.SWAP, player);
         } else if (!useChest(client, slot)) {
             return false;
         }

@@ -11,7 +11,7 @@ import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.systems.modules.ModuleManager;
 
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -36,8 +36,8 @@ public final class HudChatOverlay extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        if (minecraft.player == null || minecraft.gui.hud.isHidden()) return;
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        if (minecraft.player == null || minecraft.options.hideGui) return;
         float scale = HudPlacement.scale(minecraft);
         graphics.pose().pushMatrix();
         graphics.pose().scale(scale);
@@ -51,7 +51,7 @@ public final class HudChatOverlay extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (minecraft.player == null || minecraft.gui.hud.isHidden()) return false;
+        if (minecraft.player == null || minecraft.options.hideGui) return false;
         HudElement hud = topAt(event.x(), event.y());
         if (hud == null || !hud.mouseClicked(event)) return false;
         dragging = hud;

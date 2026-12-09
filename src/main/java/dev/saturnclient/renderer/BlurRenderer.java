@@ -15,7 +15,7 @@ import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.BindGroupLayouts;
@@ -268,11 +268,11 @@ public final class BlurRenderer implements AutoCloseable {
         OPEN.remove(GuiGraphicsAccess.of(renderer.graphics).saturn$renderState());
     }
 
-    public static synchronized void endGroup(GuiGraphicsExtractor graphics) {
+    public static synchronized void endGroup(GuiGraphics graphics) {
         OPEN.remove(GuiGraphicsAccess.of(graphics).saturn$renderState());
     }
 
-    private static synchronized Request mark(GuiGraphicsExtractor graphics, int downsample, int passes) {
+    private static synchronized Request mark(GuiGraphics graphics, int downsample, int passes) {
         closing = false;
         if (!PostProcessingModule.active()) return DISABLED;
         GuiRenderState state = GuiGraphicsAccess.of(graphics).saturn$renderState();
@@ -315,7 +315,7 @@ public final class BlurRenderer implements AutoCloseable {
             if (closing) release();
             return;
         }
-        RenderTarget source = Minecraft.getInstance().gameRenderer.mainRenderTarget();
+        RenderTarget source = Minecraft.getInstance().gameRenderer.getMainRenderTarget();
         for (int i = 0; i < frame.size(); i++) {
             Request request = frame.get(i);
             int width = Math.max(1, (source.width + request.downsample - 1) / request.downsample);

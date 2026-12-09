@@ -4,7 +4,7 @@ import dev.saturnclient.SaturnClient;
 import dev.saturnclient.gui.screens.HudChatOverlay;
 import dev.saturnclient.systems.modules.client.ClickGuiModule;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -44,9 +44,9 @@ public abstract class ChatScreenModuleListMixin extends Screen {
         saturn$overlay().resize(width, height);
     }
 
-    @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void saturn$renderHudOverlay(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-        saturn$overlay().extractRenderState(graphics, mouseX, mouseY, partialTick);
+    @Inject(method = "render", at = @At("TAIL"))
+    private void saturn$renderHudOverlay(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+        saturn$overlay().render(graphics, mouseX, mouseY, partialTick);
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)

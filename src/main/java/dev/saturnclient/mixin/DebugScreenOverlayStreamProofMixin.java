@@ -2,7 +2,7 @@ package dev.saturnclient.mixin;
 
 import dev.saturnclient.systems.modules.client.StreamProofModule;
 
-import net.minecraft.client.gui.Hud;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.components.DebugScreenOverlay;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(DebugScreenOverlay.class)
 public abstract class DebugScreenOverlayStreamProofMixin {
-    @Redirect(method = "extractRenderState",
+    @Redirect(method = "render",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;isHidden()Z"))
     private boolean saturn$keepF3Visible(Hud hud) {
         // "All client visuals" hides the vanilla HUD, but F3 is a debug overlay, not a HUD visual.

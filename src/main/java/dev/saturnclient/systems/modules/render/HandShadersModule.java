@@ -37,7 +37,7 @@ public final class HandShadersModule extends Module {
         var client = Minecraft.getInstance();
         return isEnabled() && client.player != null && client.level != null
                 && client.getCameraEntity() == client.player
-                && !client.player.isSpectator() && !client.player.isSleeping() && !client.gui.hud.isHidden();
+                && !client.player.isSpectator() && !client.player.isSleeping() && !client.options.hideGui;
     }
 
     public boolean handsActive() {
@@ -69,7 +69,7 @@ public final class HandShadersModule extends Module {
 
     private void configureTrail(PostChain chain) {
         var client = Minecraft.getInstance();
-        var camera = client.gameRenderer.mainCamera();
+        var camera = client.gameRenderer.getMainCamera();
         long now = System.nanoTime();
         float delta = lastFrame == 0 ? 1 : (now - lastFrame) * 1e-9f;
         float yaw = camera.yRot();

@@ -34,7 +34,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -578,7 +578,7 @@ public final class CrystalAuraModule extends Module {
         if (event.packet() instanceof ClientboundRemoveEntitiesPacket remove) {
             for (int id : remove.entityIds()) dead.remove(id);
         } else if (event.packet() instanceof ClientboundAddEntityPacket add && pendingSpawn != null
-                && add.getType() == EntityTypes.END_CRYSTAL
+                && add.getType() == EntityType.END_CRYSTAL
                 && BlockPos.containing(add.getX(), add.getY(), add.getZ()).equals(pendingSpawn)) {
             roundTrip = roundTrip * 0.7f + Math.max(1, ticks - pendingSpawnTick) * 0.3f;
             pendingSpawn = null;

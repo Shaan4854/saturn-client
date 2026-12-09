@@ -13,7 +13,7 @@ import dev.saturnclient.utils.combat.Targets;
 import dev.saturnclient.utils.hud.HudPlacement;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.entity.player.Player;
 import org.joml.Matrix4f;
@@ -37,9 +37,9 @@ public final class ClientUsersModule extends Module {
         return friends.get() && SaturnClient.FRIENDS.isFriend(player);
     }
 
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if (!isEnabled() || client.player == null || client.level == null || client.gui.hud.isHidden()) return;
-        var camera = client.gameRenderer.mainCamera();
+    public void render(Minecraft client, GuiGraphics graphics) {
+        if (!isEnabled() || client.player == null || client.level == null || client.options.hideGui) return;
+        var camera = client.gameRenderer.getMainCamera();
         var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
         float tick = client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float scale = HudPlacement.scale(client);

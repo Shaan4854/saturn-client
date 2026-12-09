@@ -3,7 +3,7 @@ package dev.saturnclient.mixin;
 import dev.saturnclient.renderer.MenuBackdrop;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.LogoRenderer;
 import net.minecraft.client.gui.screens.TitleScreen;
 
@@ -19,22 +19,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(LogoRenderer.class)
 public abstract class TitleLogoHideMixin {
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IF)V",
+    @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IF)V",
             at = @At("HEAD"), cancellable = true, require = 0)
-    private void saturn$hide(GuiGraphicsExtractor graphics, int width, float fade, CallbackInfo ci) {
+    private void saturn$hide(GuiGraphics graphics, int width, float fade, CallbackInfo ci) {
         if (TitleLogoHideMixin.hidden()) ci.cancel();
     }
 
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IFI)V",
+    @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IFI)V",
             at = @At("HEAD"), cancellable = true, require = 0)
-    private void saturn$hideOffset(GuiGraphicsExtractor graphics, int width, float fade, int offset, CallbackInfo ci) {
+    private void saturn$hideOffset(GuiGraphics graphics, int width, float fade, int offset, CallbackInfo ci) {
         if (TitleLogoHideMixin.hidden()) ci.cancel();
     }
 
     @org.spongepowered.asm.mixin.Unique
     private static boolean hidden() {
         try {
-            return Minecraft.getInstance().gui.screen() instanceof TitleScreen && MenuBackdrop.active();
+            return Minecraft.getInstance().screen instanceof TitleScreen && MenuBackdrop.active();
         } catch (RuntimeException error) {
             return false;
         }

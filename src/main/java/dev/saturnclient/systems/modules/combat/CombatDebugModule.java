@@ -10,7 +10,7 @@ import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.utils.combat.Targets;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -37,11 +37,11 @@ public final class CombatDebugModule extends Module {
         super("Combat Debug", "Beta debug overlay: projected reach circle and hitboxes; no bypass claimed.", Category.COMBAT);
     }
 
-    private void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if (!isEnabled() || client.player == null || client.level == null || client.gui.hud.isHidden()) {
+    private void render(Minecraft client, GuiGraphics graphics) {
+        if (!isEnabled() || client.player == null || client.level == null || client.options.hideGui) {
             return;
         }
-        var camera = client.gameRenderer.mainCamera();
+        var camera = client.gameRenderer.getMainCamera();
         var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
         float width = graphics.guiWidth();
         float height = graphics.guiHeight();

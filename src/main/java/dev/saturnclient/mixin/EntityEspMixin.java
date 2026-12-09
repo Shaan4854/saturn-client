@@ -22,7 +22,7 @@ public abstract class EntityEspMixin {
         }
     }
 
-    @Inject(method = "extractRenderState", at = @At("RETURN"))
+    @Inject(method = "render", at = @At("RETURN"))
     private void saturn$espColor(Entity entity, EntityRenderState state, float tick, CallbackInfo ci) {
         if (SaturnClient.MODULES.get(EspModule.class).glowActive() && SaturnClient.MODULES.get(EspModule.class).shouldRender(entity)) {
             state.outlineColor = SaturnClient.MODULES.get(EspModule.class).glow().color(entity, tick);

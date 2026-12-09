@@ -145,7 +145,7 @@ public final class HitEffectsModule extends Module {
     public void submit(PoseStack pose, LevelRenderState state, SubmitNodeCollector collector) {
         if (!isEnabled() || state.cameraRenderState.isPanoramicMode) return;
         var client = Minecraft.getInstance();
-        if (client.level == null || client.player == null || client.gui.hud.isHidden()) {
+        if (client.level == null || client.player == null || client.options.hideGui) {
             impacts.clear();
             lastLevel = null;
             return;

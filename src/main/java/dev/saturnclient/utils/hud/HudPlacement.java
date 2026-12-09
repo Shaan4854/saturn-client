@@ -103,11 +103,11 @@ public final class HudPlacement {
     }
 
     public static boolean canDrag(Minecraft client) {
-        return client.gui.screen() instanceof ChatScreen || client.gui.screen() instanceof HudEditorScreen;
+        return client.screen instanceof ChatScreen || client.screen instanceof HudEditorScreen;
     }
 
     public static boolean gridActive(Minecraft client) {
-        return client.gui.screen() instanceof HudEditorScreen;
+        return client.screen instanceof HudEditorScreen;
     }
 
     public void update(Minecraft client, float width, float height) {

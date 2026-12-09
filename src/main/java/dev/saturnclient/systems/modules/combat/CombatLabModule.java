@@ -10,7 +10,7 @@ import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.utils.combat.CombatLabState;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 /**
  * Beta Combat Lab panel: source-tagged local events and their timing.
@@ -30,8 +30,8 @@ public final class CombatLabModule extends Module {
         super("Combat Lab", "Beta diagnostics: source, action, phase, target, slot, restore and recent events; no bypass claimed.", Category.COMBAT);
     }
 
-    private void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if (!isEnabled() || client.gui.hud.isHidden()) {
+    private void render(Minecraft client, GuiGraphics graphics) {
+        if (!isEnabled() || client.options.hideGui) {
             return;
         }
         var snapshot = CombatLabState.snapshot();

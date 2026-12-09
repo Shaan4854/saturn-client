@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 
 public final class Renderer2D implements AutoCloseable {
     private static final float PACKED_LIMIT = 2047;
-    final GuiGraphicsExtractor graphics;
+    final GuiGraphics graphics;
     public final SdfPipeline sdf;
     public final TexturePipeline textures;
     public final TextRenderer text;
@@ -27,11 +27,11 @@ public final class Renderer2D implements AutoCloseable {
     private boolean closed;
     private float opacity = 1;
 
-    public Renderer2D(GuiGraphicsExtractor graphics) {
+    public Renderer2D(GuiGraphics graphics) {
         this(graphics, TextRenderer.Font.INTER);
     }
 
-    public Renderer2D(GuiGraphicsExtractor graphics, TextRenderer.Font font) {
+    public Renderer2D(GuiGraphics graphics, TextRenderer.Font font) {
         this.graphics = graphics;
         sdf = new SdfPipeline(this);
         textures = new TexturePipeline(this);
@@ -39,7 +39,7 @@ public final class Renderer2D implements AutoCloseable {
         clips = new ClipStack(graphics);
     }
 
-    public GuiGraphicsExtractor graphics() {
+    public GuiGraphics graphics() {
         return graphics;
     }
 

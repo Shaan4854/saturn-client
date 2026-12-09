@@ -21,7 +21,7 @@ import dev.saturnclient.systems.modules.client.ClickGuiModule;
 import dev.saturnclient.utils.hud.HudPlacement;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.resources.Identifier;
 
@@ -153,14 +153,14 @@ public final class DynamicIslandModule extends Module implements PlacedHudElemen
     }
 
     @Override
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
+    public void render(Minecraft client, GuiGraphics graphics) {
         if (StreamProofModule.hideNotifications()) return;
         if (!super.isEnabled()) setEnabled(true);
         draw(client, graphics);
     }
 
-    private void draw(Minecraft client, GuiGraphicsExtractor graphics) {
-        if ((!isEnabled() && !enablePop.exiting()) || client.player == null || client.level == null || client.gui.hud.isHidden()) {
+    private void draw(Minecraft client, GuiGraphics graphics) {
+        if ((!isEnabled() && !enablePop.exiting()) || client.player == null || client.level == null || client.options.hideGui) {
             reset();
             return;
         }

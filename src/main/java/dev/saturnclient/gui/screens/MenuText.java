@@ -4,7 +4,7 @@ import dev.saturnclient.renderer.GuiGraphicsAccess;
 import dev.saturnclient.renderer.Renderer2D;
 import dev.saturnclient.renderer.TextRenderer;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
@@ -17,7 +17,7 @@ public final class MenuText {
     private static final float MIN_SIZE = 9.5f;
     private static final float MAX_SIZE = 10.5f;
     private static final int BASELINE = 7;
-    private static GuiGraphicsExtractor graphics;
+    private static GuiGraphics graphics;
     private static boolean centered;
 
     private record Run(String text, int color) {
@@ -34,7 +34,7 @@ public final class MenuText {
         centered = value;
     }
 
-    public static void enable(GuiGraphicsExtractor extractor) {
+    public static void enable(GuiGraphics extractor) {
         graphics = extractor;
     }
 

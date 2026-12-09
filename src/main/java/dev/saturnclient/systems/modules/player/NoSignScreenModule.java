@@ -42,8 +42,8 @@ public final class NoSignScreenModule extends Module {
     }
 
     private static void closeSignScreen(Minecraft client) {
-        if (client.gui.screen() instanceof AbstractSignEditScreen) {
-            client.gui.setScreen(null);
+        if (client.screen instanceof AbstractSignEditScreen) {
+            client.setScreen(null);
         }
     }
 }

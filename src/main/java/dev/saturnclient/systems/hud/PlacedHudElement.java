@@ -25,7 +25,7 @@ public interface PlacedHudElement extends HudElement {
     @Override
     default boolean mouseClicked(MouseButtonEvent event) {
         var client = Minecraft.getInstance();
-        return isEnabled() && visibleForDragging() && client.player != null && !client.gui.hud.isHidden()
+        return isEnabled() && visibleForDragging() && client.player != null && !client.options.hideGui
                 && HudPlacement.canDrag(client) && placement().mouseClicked(event);
     }
 

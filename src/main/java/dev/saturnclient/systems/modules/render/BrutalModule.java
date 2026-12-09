@@ -16,7 +16,7 @@ import dev.saturnclient.settings.PercentSetting;
 import dev.saturnclient.systems.modules.Category;
 import dev.saturnclient.systems.modules.Module;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.protocol.game.ClientboundEntityEventPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityEvent;
@@ -73,8 +73,8 @@ public final class BrutalModule extends Module {
         render(event.client(), event.graphics());
     }
 
-    private void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if (client.player == null || client.level == null || client.gui.hud.isHidden()) {
+    private void render(Minecraft client, GuiGraphics graphics) {
+        if (client.player == null || client.level == null || client.options.hideGui) {
             clock.reset();
             return;
         }

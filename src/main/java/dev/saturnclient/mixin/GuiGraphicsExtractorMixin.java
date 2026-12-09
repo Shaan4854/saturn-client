@@ -4,7 +4,7 @@ import dev.saturnclient.renderer.GuiGraphicsAccess;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 
@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Coerce;
 
-@Mixin(GuiGraphicsExtractor.class)
-public abstract class GuiGraphicsExtractorMixin implements GuiGraphicsAccess {
+@Mixin(GuiGraphics.class)
+public abstract class GuiGraphicsMixin implements GuiGraphicsAccess {
     @Shadow
     @Final
     private GuiRenderState guiRenderState;
@@ -25,7 +25,7 @@ public abstract class GuiGraphicsExtractorMixin implements GuiGraphicsAccess {
     private ScissorStackInvoker saturn$scissors;
 
     @ModifyExpressionValue(method = "<init>", at = @At(value = "NEW",
-            target = "net/minecraft/client/gui/GuiGraphicsExtractor$ScissorStack"))
+            target = "net/minecraft/client/gui/GuiGraphics$ScissorStack"))
     private @Coerce Object saturn$captureScissors(@Coerce Object scissors) {
         saturn$scissors = (ScissorStackInvoker) scissors;
         return scissors;

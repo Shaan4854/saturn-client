@@ -13,7 +13,7 @@ import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.utils.hud.HudPlacement;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 
 public final class CrosshairModule extends Module {
@@ -47,8 +47,8 @@ public final class CrosshairModule extends Module {
     }
 
     private boolean canDraw(Minecraft client) {
-        return isEnabled() && client.player != null && client.level != null && !client.gui.hud.isHidden()
-                && (client.gui.screen() == null || HudPlacement.canDrag(client));
+        return isEnabled() && client.player != null && client.level != null && !client.options.hideGui
+                && (client.screen == null || HudPlacement.canDrag(client));
     }
 
     /** F3's 3D crosshair is a debug aid and must keep drawing. */
@@ -57,7 +57,7 @@ public final class CrosshairModule extends Module {
                 && client.debugEntries.isCurrentlyEnabled(DebugScreenEntries.THREE_DIMENSIONAL_CROSSHAIR);
     }
 
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
+    public void render(Minecraft client, GuiGraphics graphics) {
         if (!canDraw(client) || debug3DCrosshair(client)) return;
 
         float scale = HudPlacement.scale(client);

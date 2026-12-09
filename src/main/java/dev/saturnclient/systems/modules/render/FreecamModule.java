@@ -43,7 +43,7 @@ public final class FreecamModule extends Module {
             return;
         }
         player = client.player;
-        position = client.gameRenderer.mainCamera().position();
+        position = client.gameRenderer.getMainCamera().position();
         previous = position;
         yaw = player.getYRot();
         pitch = player.getXRot();
@@ -69,7 +69,7 @@ public final class FreecamModule extends Module {
         health = player.getHealth();
         previous = position;
         var options = client.options;
-        boolean typing = client.gui.screen() != null;
+        boolean typing = client.screen != null;
         double forward = typing ? 0 : (options.keyUp.isDown() ? 1 : 0) - (options.keyDown.isDown() ? 1 : 0);
         double sideways = typing ? 0 : (options.keyLeft.isDown() ? 1 : 0) - (options.keyRight.isDown() ? 1 : 0);
         double vertical = typing ? 0 : (options.keyJump.isDown() ? 1 : 0) - (options.keyShift.isDown() ? 1 : 0);

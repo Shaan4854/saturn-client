@@ -11,7 +11,7 @@ import dev.saturnclient.systems.modules.Category;
 import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.utils.hud.HudPlacement;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 
 import java.util.ArrayList;
@@ -27,10 +27,10 @@ public final class RadarModule extends Module {
         super("Radar", "Draws directional arrows toward tracked players around the screen.", Category.RENDER);
     }
 
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if (!isEnabled() || client.player == null || client.level == null || client.gui.hud.isHidden()
-                || client.gui.screen() != null) return;
-        var camera = client.gameRenderer.mainCamera();
+    public void render(Minecraft client, GuiGraphics graphics) {
+        if (!isEnabled() || client.player == null || client.level == null || client.options.hideGui
+                || client.screen != null) return;
+        var camera = client.gameRenderer.getMainCamera();
         if (camera.isPanoramicMode()) return;
         float scale = HudPlacement.scale(client);
         float viewportWidth = graphics.guiWidth() / scale;

@@ -49,7 +49,7 @@ public final class VignetteModule extends Module {
         if (!isEnabled() || StreamProofModule.hideHud()) return;
         var client = event.client();
         var player = client.player;
-        if (player == null || client.level == null || client.gui.hud.isHidden()) return;
+        if (player == null || client.level == null || client.options.hideGui) return;
 
         float dt = clock.nextDelta();
         pulseTime += dt;

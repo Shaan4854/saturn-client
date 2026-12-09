@@ -250,14 +250,14 @@ public final class BedMacroModule extends Module {
         }
         var stack = player.getMainHandItem();
         int count = stack.getCount();
-        var animation = stack.getInteractAnimation();
+        var animation = stack.getSwingAnimation();
         var result = client.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit);
         if (!(result instanceof InteractionResult.Success success)) {
             // Nothing was consumed, so the bed chain did not start.
             reset(client, true);
             return;
         }
-        if (success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
+        if (success.swingSource() == InteractionResult.SwingSource.CLIENT) {
             player.swing(InteractionHand.MAIN_HAND, animation, false);
             if (!stack.isEmpty() && (stack.getCount() != count || player.hasInfiniteMaterials())) {
                 player.itemUsed(InteractionHand.MAIN_HAND);

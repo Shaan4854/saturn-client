@@ -24,7 +24,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.input.MouseButtonEvent;
 import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -77,12 +77,12 @@ public final class WatermarkModule extends Module implements PlacedHudElement {
     }
 
     @Override
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
+    public void render(Minecraft client, GuiGraphics graphics) {
         if (!isEnabled() && !enablePop.exiting()) {
             width = 0;
             placement.clearSize();
         }
-        if ((!isEnabled() && !enablePop.exiting()) || client.player == null || client.level == null || client.gui.hud.isHidden()) {
+        if ((!isEnabled() && !enablePop.exiting()) || client.player == null || client.level == null || client.options.hideGui) {
             stopDragging();
             clock.reset();
             return;
@@ -250,7 +250,7 @@ public final class WatermarkModule extends Module implements PlacedHudElement {
     public boolean mouseClicked(MouseButtonEvent event) {
         var client = Minecraft.getInstance();
         if (event.button() != InputConstants.MOUSE_BUTTON_RIGHT) return PlacedHudElement.super.mouseClicked(event);
-        if (!isEnabled() || client.player == null || client.gui.hud.isHidden() || !HudPlacement.canDrag(client)) return false;
+        if (!isEnabled() || client.player == null || client.options.hideGui || !HudPlacement.canDrag(client)) return false;
         float scale = placement.renderScale(client);
         float x = (float) event.x() / scale;
         float y = (float) event.y() / scale;

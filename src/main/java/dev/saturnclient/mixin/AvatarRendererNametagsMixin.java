@@ -18,6 +18,6 @@ public abstract class AvatarRendererNametagsMixin {
             at = @At("HEAD"), cancellable = true)
     private void saturn$replaceNametags(AvatarRenderState state, PoseStack pose, SubmitNodeCollector collector,
                                       CameraRenderState camera, CallbackInfo ci) {
-        if (SaturnClient.MODULES.get(NametagsModule.class).replaces(net.minecraft.world.entity.EntityTypes.PLAYER)) ci.cancel();
+        if (SaturnClient.MODULES.get(NametagsModule.class).replaces(net.minecraft.world.entity.EntityType.PLAYER)) ci.cancel();
     }
 }

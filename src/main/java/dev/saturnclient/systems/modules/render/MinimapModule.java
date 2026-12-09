@@ -15,7 +15,7 @@ import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.utils.hud.HudPlacement;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
@@ -50,12 +50,12 @@ public final class MinimapModule extends Module implements PlacedHudElement {
     }
 
     @Override
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
+    public void render(Minecraft client, GuiGraphics graphics) {
         if (!isEnabled() && !enablePop.exiting()) {
             placement.clearSize();
             return;
         }
-        if ((!isEnabled() && !enablePop.exiting()) || client.player == null || client.level == null || client.gui.hud.isHidden()) {
+        if ((!isEnabled() && !enablePop.exiting()) || client.player == null || client.level == null || client.options.hideGui) {
             return;
         }
 
@@ -83,7 +83,7 @@ public final class MinimapModule extends Module implements PlacedHudElement {
 
     @Override
     public void tick(Minecraft client) {
-        if (!isEnabled() || client.player == null || client.level == null || client.gui.hud.isHidden()) return;
+        if (!isEnabled() || client.player == null || client.level == null || client.options.hideGui) return;
         refreshCache(client, CHUNKS_PER_TICK);
     }
 
@@ -187,7 +187,7 @@ public final class MinimapModule extends Module implements PlacedHudElement {
     }
 
     private void drawNorth(Minecraft client, Renderer2D renderer, float x, float y, float size) {
-        float yaw = client.gameRenderer.mainCamera().yRot();
+        float yaw = client.gameRenderer.getMainCamera().yRot();
         double radians = Math.toRadians(yaw);
         float center = size / 2f;
         // Map is north-up: north indicator stays at top.

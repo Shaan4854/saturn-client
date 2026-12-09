@@ -3,7 +3,7 @@ package dev.saturnclient.mixin;
 import dev.saturnclient.renderer.MenuBackdrop;
 import dev.saturnclient.systems.modules.client.CinematicMenuModule;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
@@ -16,8 +16,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Keeps the Observatory/nebula backdrop behind menu screens. */
 @Mixin(Screen.class)
 public abstract class ServerListBackgroundMixin {
-    @Inject(method = "extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V", at = @At("HEAD"), cancellable = true)
-    private void saturn$menuBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
+    @Inject(method = "extractBackground(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", at = @At("HEAD"), cancellable = true)
+    private void saturn$menuBackground(GuiGraphics graphics, int mouseX, int mouseY,
                                        float partialTick, CallbackInfo ci) {
         Screen screen = (Screen) (Object) this;
         if (!shouldApply(screen)) return;

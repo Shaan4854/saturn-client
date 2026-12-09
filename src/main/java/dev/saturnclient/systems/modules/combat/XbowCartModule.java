@@ -175,7 +175,7 @@ public final class XbowCartModule extends Module {
                 }
                 var result = client.gameMode.useItem(player, InteractionHand.MAIN_HAND);
                 if (result instanceof InteractionResult.Success success
-                        && success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
+                        && success.swingSource() == InteractionResult.SwingSource.CLIENT) {
                     player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getAttackAnimation(), false);
                 }
                 setEnabled(false);
@@ -196,7 +196,7 @@ public final class XbowCartModule extends Module {
         var player = client.player;
         var result = client.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit);
         if (result instanceof InteractionResult.Success success
-                && success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
+                && success.swingSource() == InteractionResult.SwingSource.CLIENT) {
             player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getAttackAnimation(), false);
         }
     }

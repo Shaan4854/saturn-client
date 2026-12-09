@@ -16,7 +16,7 @@ import dev.saturnclient.systems.modules.client.StreamProofModule;
 import dev.saturnclient.utils.combat.Targets;
 import dev.saturnclient.utils.hud.HudPlacement;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -66,10 +66,10 @@ public final class NametagsModule extends Module {
         return isEnabled();
     }
 
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if (!isEnabled() || client.player == null || client.level == null || client.gui.hud.isHidden()) return;
+    public void render(Minecraft client, GuiGraphics graphics) {
+        if (!isEnabled() || client.player == null || client.level == null || client.options.hideGui) return;
         if (streamSafe.get() && StreamProofModule.hideHud()) return;
-        var camera = client.gameRenderer.mainCamera();
+        var camera = client.gameRenderer.getMainCamera();
         var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
         float tick = client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float scale = HudPlacement.scale(client);
@@ -181,7 +181,7 @@ public final class NametagsModule extends Module {
         }
     }
 
-    public void drawAt(GuiGraphicsExtractor graphics, DigitAnimation animation, String text, ItemStack icon,
+    public void drawAt(GuiGraphics graphics, DigitAnimation animation, String text, ItemStack icon,
                        float centerX, float bottomY, float depth, float delta) {
         var pose = graphics.pose();
         pose.pushMatrix();

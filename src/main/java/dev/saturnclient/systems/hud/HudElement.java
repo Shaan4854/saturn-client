@@ -1,11 +1,11 @@
 package dev.saturnclient.systems.hud;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.input.MouseButtonEvent;
 
 public interface HudElement {
-    void render(Minecraft client, GuiGraphicsExtractor graphics);
+    void render(Minecraft client, GuiGraphics graphics);
 
     Bounds editorBounds();
 

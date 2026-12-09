@@ -17,8 +17,8 @@ import dev.saturnclient.systems.modules.Category;
 import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.utils.hud.HudPlacement;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.Hud;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -54,14 +54,14 @@ public final class EffectsModule extends Module implements PlacedHudElement {
     }
 
     @Override
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
+    public void render(Minecraft client, GuiGraphics graphics) {
         if (!isEnabled() && visibility.value() == 0) {
             placement.clearSize();
             stopDragging();
             clock.reset();
             return;
         }
-        if (client.player == null || client.level == null || client.gui.hud.isHidden()) {
+        if (client.player == null || client.level == null || client.options.hideGui) {
             placement.clearSize();
             stopDragging();
             effectAnimations.clear();

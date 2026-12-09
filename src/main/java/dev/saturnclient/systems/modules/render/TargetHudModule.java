@@ -18,7 +18,7 @@ import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.utils.hud.HudPlacement;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.phys.EntityHitResult;
@@ -61,8 +61,8 @@ public final class TargetHudModule extends Module implements PlacedHudElement {
         super("TargetHUD", "Shows the current target health and status on the HUD.", Category.RENDER);
     }
 
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if (client.player == null || client.level == null || client.gui.hud.isHidden()) {
+    public void render(Minecraft client, GuiGraphics graphics) {
+        if (client.player == null || client.level == null || client.options.hideGui) {
             resetHeldTarget();
             clearVisibility();
             return;

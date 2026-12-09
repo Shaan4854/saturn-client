@@ -386,7 +386,7 @@ public class ModuleManager {
         if (!client.getWindow().isFocused()) {
             return false;
         }
-        var screen = client.gui.screen();
+        var screen = client.screen;
         if (screen == null) {
             return true;
         }

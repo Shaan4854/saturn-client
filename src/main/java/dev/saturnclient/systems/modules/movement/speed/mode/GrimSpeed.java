@@ -20,7 +20,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.animal.happyghast.HappyGhast;
@@ -185,7 +185,7 @@ public final class GrimSpeed extends SpeedMode {
             if (tick <= spawn) return null;
             Vec3 spot = new Vec3(position.x, ground, position.z);
             if (eye.distanceTo(spot) > player.blockInteractionRange() - 0.05) return null;
-            AABB boat = EntityTypes.OAK_BOAT.getDimensions().makeBoundingBox(spot);
+            AABB boat = EntityType.OAK_BOAT.getDimensions().makeBoundingBox(spot);
             if (!clearOfPath(player, boat, spawn) || blockedByBoats(player, boat)) return null;
             return RotationUtils.lookAt(eye, spot);
         }
@@ -286,7 +286,7 @@ public final class GrimSpeed extends SpeedMode {
         lastBoatTick = player.tickCount;
         if (boatRotations.silent()) placedRotation = sent;
         else placedCamera = true;
-        var animation = player.getItemInHand(hand).getInteractAnimation();
+        var animation = player.getItemInHand(hand).getSwingAnimation();
         float yaw = player.getYRot();
         float pitch = player.getXRot();
         InteractionResult result;
@@ -301,7 +301,7 @@ public final class GrimSpeed extends SpeedMode {
             placingBoat = false;
         }
         if (result instanceof InteractionResult.Success success
-                && success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
+                && success.swingSource() == InteractionResult.SwingSource.CLIENT) {
             player.swing(hand, animation, false);
         }
     }
@@ -317,7 +317,7 @@ public final class GrimSpeed extends SpeedMode {
                 EntitySelector.CAN_BE_PICKED)) {
             if (entity.getBoundingBox().inflate(entity.getPickRadius()).contains(eye)) return null;
         }
-        AABB boat = EntityTypes.OAK_BOAT.getDimensions().makeBoundingBox(hit.getLocation());
+        AABB boat = EntityType.OAK_BOAT.getDimensions().makeBoundingBox(hit.getLocation());
         if (blockedByBoats(player, boat) || !level.noCollision(boat)) return null;
         return clearOfPath(player, boat, spawnTicks(Minecraft.getInstance())) ? boat : null;
     }

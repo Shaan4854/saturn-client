@@ -63,7 +63,7 @@ public final class AutoEatModule extends Module {
 
     @Override
     public void tick(Minecraft client) {
-        if (client.player == null || client.gui.screen() != null) {
+        if (client.player == null || client.screen != null) {
             // Any open screen (chat, chest, pause) cancels eating - it must not
             // start or continue behind a GUI.
             if (eating) stop(client);

@@ -44,7 +44,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MaceItem;
@@ -672,8 +672,8 @@ public final class SpearMaceModule extends Module implements PlacedHudElement {
             return false;
         }
         if (slot != inventory.getSelectedSlot() && quiet(player) && player.containerMenu == player.inventoryMenu) {
-            client.gameMode.handleContainerInput(player.inventoryMenu.containerId,
-                    CHEST_MENU_SLOT, slot, ContainerInput.SWAP, player);
+            client.gameMode.handleInventoryMouseClick(player.inventoryMenu.containerId,
+                    CHEST_MENU_SLOT, slot, ClickType.SWAP, player);
             return true;
         }
         int previous = selectedSlot;
@@ -681,9 +681,9 @@ public final class SpearMaceModule extends Module implements PlacedHudElement {
             return false;
         }
         selectedSlot = slot;
-        var animation = player.getMainHandItem().getInteractAnimation();
+        var animation = player.getMainHandItem().getSwingAnimation();
         if (client.gameMode.useItem(player, InteractionHand.MAIN_HAND) instanceof InteractionResult.Success success) {
-            if (success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
+            if (success.swingSource() == InteractionResult.SwingSource.CLIENT) {
                 player.swing(InteractionHand.MAIN_HAND, animation, false);
             }
             player.itemUsed(InteractionHand.MAIN_HAND);
@@ -792,7 +792,7 @@ public final class SpearMaceModule extends Module implements PlacedHudElement {
     }
 
     @Override
-    public void render(Minecraft client, net.minecraft.client.gui.GuiGraphicsExtractor graphics) {
+    public void render(Minecraft client, net.minecraft.client.gui.GuiGraphics graphics) {
         if (!showIndicator.get()) {
             return;
         }

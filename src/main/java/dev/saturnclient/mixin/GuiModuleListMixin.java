@@ -9,7 +9,7 @@ import dev.saturnclient.systems.modules.client.StreamProofModule;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 
 import org.spongepowered.asm.mixin.Final;
@@ -28,24 +28,24 @@ public abstract class GuiModuleListMixin {
     @Final
     private GuiRenderState guiRenderState;
 
-    @Inject(method = "extractRenderState", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/Hud;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"))
+    @Inject(method = "render", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/Hud;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V"))
     private void saturn$hudEditorGrid(CallbackInfo ci) {
-        if (!(minecraft.gui.screen() instanceof HudEditorScreen)) return;
+        if (!(minecraft.screen instanceof HudEditorScreen)) return;
         var window = minecraft.getWindow();
-        var graphics = new GuiGraphicsExtractor(minecraft, guiRenderState,
+        var graphics = new GuiGraphics(minecraft, guiRenderState,
                 (int) minecraft.mouseHandler.getScaledXPos(window), (int) minecraft.mouseHandler.getScaledYPos(window));
         HudEditorScreen.drawGrid(minecraft, graphics);
         graphics.nextStratum();
     }
 
-    @Inject(method = "extractRenderState", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/Hud;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V",
+    @Inject(method = "render", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/Hud;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V",
             shift = At.Shift.AFTER))
     private void saturn$moduleList(CallbackInfo ci) {
         if (minecraft.player == null || minecraft.level == null || StreamProofModule.hideHud()) return;
         var window = minecraft.getWindow();
-        var graphics = new GuiGraphicsExtractor(minecraft, guiRenderState,
+        var graphics = new GuiGraphics(minecraft, guiRenderState,
                 (int) minecraft.mouseHandler.getScaledXPos(window), (int) minecraft.mouseHandler.getScaledYPos(window));
         graphics.nextStratum();
         SaturnClient.EVENTS.post(new OverlayRenderEvent(minecraft, graphics));

@@ -24,7 +24,7 @@ import net.minecraft.network.protocol.game.ServerboundPlayerInputPacket;
 import net.minecraft.world.entity.player.Input;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Items;
 
@@ -88,11 +88,11 @@ public final class AutoTotemModule extends Module {
             reset(client);
             return;
         }
-        if (screen != null && client.gui.screen() != screen) {
+        if (screen != null && client.screen != screen) {
             reset(client);
             return;
         }
-        if (silentOpen && (client.gui.screen() != null || player.containerMenu != player.inventoryMenu)) {
+        if (silentOpen && (client.screen != null || player.containerMenu != player.inventoryMenu)) {
             closeSilent(client);
             return;
         }
@@ -118,20 +118,20 @@ public final class AutoTotemModule extends Module {
             if (!client.getWindow().isFocused()) return;
 
             if (player.isUsingItem()) client.gameMode.releaseUsingItem(player);
-            if (wantsSilent() && client.gui.screen() == null && player.containerMenu == player.inventoryMenu) {
+            if (wantsSilent() && client.screen == null && player.containerMenu == player.inventoryMenu) {
                 silentOpen = true;
                 if (!grim()) {
                     releasedKeys = true;
                     KeyMapping.releaseAll();
                     if (player.isSprinting()) player.setSprinting(false);
                 }
-            } else if (client.gui.screen() instanceof InventoryScreen existing) {
+            } else if (client.screen instanceof InventoryScreen existing) {
                 screen = existing;
                 opened = false;
-            } else if (client.gui.screen() == null) {
+            } else if (client.screen == null) {
                 screen = new InventoryScreen(player);
                 opened = true;
-                client.gui.setScreen(screen);
+                client.setScreen(screen);
             } else {
                 return;
             }
@@ -162,8 +162,8 @@ public final class AutoTotemModule extends Module {
         if (silentOpen && grim()) grimHold = true;
         if (!still()) return;
 
-        client.gameMode.handleContainerInput(menu(client).containerId, target.index, destination,
-                ContainerInput.SWAP, player);
+        client.gameMode.handleInventoryMouseClick(menu(client).containerId, target.index, destination,
+                ClickType.SWAP, player);
         clicked = true;
         swapped = now;
         if (silentOpen && grim()) closeSilent(client);
@@ -172,7 +172,7 @@ public final class AutoTotemModule extends Module {
     @EventHandler
     private void onOverlayRender(OverlayRenderEvent event) {
         var client = event.client();
-        if (!mouseMovement.get() || screen == null || target == null || swapped != 0 || client.gui.screen() != screen) return;
+        if (!mouseMovement.get() || screen == null || target == null || swapped != 0 || client.screen != screen) return;
         var window = client.getWindow();
         var access = (AbstractContainerScreenInvoker) screen;
         double scaleX = (double) window.getScreenWidth() / window.getGuiScaledWidth();
@@ -279,7 +279,7 @@ public final class AutoTotemModule extends Module {
         if (clicked && client.player != null && client.getConnection() != null) {
             client.getConnection().send(new ServerboundContainerClosePacket(client.player.inventoryMenu.containerId));
         }
-        boolean restore = releasedKeys && client.gui.screen() == null;
+        boolean restore = releasedKeys && client.screen == null;
         reset(client);
         if (restore) KeyMapping.setAll();
     }
@@ -375,7 +375,7 @@ public final class AutoTotemModule extends Module {
             closeSilent(client);
             return;
         }
-        if (screen != null && opened && client.player != null && client.gui.screen() == screen) {
+        if (screen != null && opened && client.player != null && client.screen == screen) {
             client.player.closeContainer();
         }
         reset(client);

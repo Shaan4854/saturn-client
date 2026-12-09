@@ -4,7 +4,7 @@ import dev.saturnclient.SaturnClient;
 import dev.saturnclient.systems.modules.client.CinematicMenuModule;
 import dev.saturnclient.systems.modules.client.ClickGuiModule;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.Identifier;
 
 /** Shared menu backdrop: Observatory/nebula for custom menu, Saturn orbit fallback otherwise. */
@@ -35,7 +35,7 @@ public final class MenuBackdrop {
         }
     }
 
-    public static void render(GuiGraphicsExtractor graphics, boolean title) {
+    public static void render(GuiGraphics graphics, boolean title) {
         CinematicMenuModule cinematic = cinematic();
         if (cinematic != null && cinematic.isEnabled()) {
             if (cinematic.customMenu()) {
@@ -57,7 +57,7 @@ public final class MenuBackdrop {
         orbit(graphics, title);
     }
 
-    private static void renderObservatoryBackdrop(GuiGraphicsExtractor graphics, CinematicMenuModule module) {
+    private static void renderObservatoryBackdrop(GuiGraphics graphics, CinematicMenuModule module) {
         float delta = CLOCK.nextDelta();
         elapsed += delta;
         float width = graphics.guiWidth();
@@ -83,7 +83,7 @@ public final class MenuBackdrop {
         }
     }
 
-    private static void orbit(GuiGraphicsExtractor graphics, boolean title) {
+    private static void orbit(GuiGraphics graphics, boolean title) {
         float delta = CLOCK.nextDelta();
         elapsed += delta;
         float reveal = REVEAL.update(1, 5.5f, 0.9f, delta);

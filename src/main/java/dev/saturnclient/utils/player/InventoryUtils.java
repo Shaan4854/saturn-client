@@ -2,7 +2,7 @@ package dev.saturnclient.utils.player;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -45,7 +45,7 @@ public final class InventoryUtils {
         for (int index = 0; index < menu.slots.size(); index++) {
             var slot = menu.slots.get(index);
             if (slot.container == client.player.getInventory() && slot.getContainerSlot() == inventorySlot) {
-                client.gameMode.handleContainerInput(menu.containerId, index, hotbarSlot, ContainerInput.SWAP, client.player);
+                client.gameMode.handleInventoryMouseClick(menu.containerId, index, hotbarSlot, ClickType.SWAP, client.player);
                 return true;
             }
         }

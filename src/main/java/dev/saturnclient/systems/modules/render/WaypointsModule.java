@@ -145,7 +145,7 @@ public final class WaypointsModule extends Module {
 
     public boolean active() {
         var client = Minecraft.getInstance();
-        return isEnabled() && client.player != null && client.level != null && !client.gui.hud.isHidden();
+        return isEnabled() && client.player != null && client.level != null && !client.options.hideGui;
     }
 
     @Override

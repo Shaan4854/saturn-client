@@ -198,11 +198,11 @@ public final class AutoAnchorModule extends Module {
         var hand = InteractionHand.MAIN_HAND;
         var stack = client.player.getItemInHand(hand);
         int count = stack.getCount();
-        var animation = stack.getInteractAnimation();
+        var animation = stack.getSwingAnimation();
         var result = client.gameMode.useItemOn(client.player, hand, hit);
         nextInteraction = ticks + placeDelay.get();
         if (!(result instanceof InteractionResult.Success success)) return false;
-        if (success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
+        if (success.swingSource() == InteractionResult.SwingSource.CLIENT) {
             client.player.swing(hand, animation, false);
             if (!stack.isEmpty() && (stack.getCount() != count || client.player.hasInfiniteMaterials())) {
                 client.player.itemUsed(hand);

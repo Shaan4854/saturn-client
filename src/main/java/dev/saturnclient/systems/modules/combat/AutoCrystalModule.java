@@ -159,10 +159,10 @@ public final class AutoCrystalModule extends Module {
     private void place(Minecraft client, BlockHitResult hit, InteractionHand hand) {
         var stack = client.player.getItemInHand(hand);
         int count = stack.getCount();
-        var animation = stack.getInteractAnimation();
+        var animation = stack.getSwingAnimation();
         var result = client.gameMode.useItemOn(client.player, hand, hit);
         if (result instanceof InteractionResult.Success success
-                && success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
+                && success.swingSource() == InteractionResult.SwingSource.CLIENT) {
             client.player.swing(hand, animation, false);
             if (!stack.isEmpty() && (stack.getCount() != count || client.player.hasInfiniteMaterials())) {
                 client.player.itemUsed(hand);

@@ -4,7 +4,7 @@ import dev.saturnclient.settings.Setting;
 import dev.saturnclient.systems.modules.render.esp.EspModule;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,6 +39,6 @@ public abstract class EspMode {
     public void disable() {
     }
 
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
+    public void render(Minecraft client, GuiGraphics graphics) {
     }
 }

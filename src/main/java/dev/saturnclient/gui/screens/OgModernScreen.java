@@ -27,7 +27,7 @@ import dev.saturnclient.systems.modules.render.DynamicIslandModule;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
@@ -395,20 +395,20 @@ public final class OgModernScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         Screen behind = cleanViewBackground;
         if (behind != null && behind != this
                 && !(behind instanceof HudEditorScreen) && !(behind instanceof OgModernScreen)) {
             behind.extractBackground(graphics, -1, -1, partialTick);
             graphics.nextStratum();
-            behind.extractRenderState(graphics, -1, -1, partialTick);
+            behind.render(graphics, -1, -1, partialTick);
         } else if (minecraft.level == null) {
             extractPanorama(graphics, partialTick);
         }
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         deltaTime = clock.nextDelta();
         updateView();
         opacity = FrameClock.approach(opacity, closing ? 0 : 1, closing ? 32 : 24, deltaTime);
@@ -624,7 +624,7 @@ public final class OgModernScreen extends Screen {
     private void orbitText(Renderer2D r, String text, float x, float y, float size, int color) {
         drawLabel(r.text, text, x-r.text.measure(text,size).width()/2, y, size, color);
     }
-    private void drawOrbit(Renderer2D r, GuiGraphicsExtractor graphics, float mx, float my) {
+    private void drawOrbit(Renderer2D r, GuiGraphics graphics, float mx, float my) {
         float cx=width/2f, cy=orbitCy(), size=orbitSize();
         if (!owner.reduceMotion()) orbitTime += Math.min(deltaTime,.05f);
         boolean sphereOpen = orbitCategory >= 0;
@@ -976,7 +976,7 @@ public final class OgModernScreen extends Screen {
         }
     }
 
-    private void drawOrbitCard(Renderer2D r, GuiGraphicsExtractor graphics, float mx, float my) {
+    private void drawOrbitCard(Renderer2D r, GuiGraphics graphics, float mx, float my) {
         float s = orbitScale();
         float x = orbitCardX(), y = orbitCardY(), w = orbitCardW(), h = orbitCardH();
         int accent = owner.accentColor() | 0xFF000000;
@@ -1518,7 +1518,7 @@ public final class OgModernScreen extends Screen {
                 dev.saturnclient.renderer.ObservatoryPalette.mix(0xFFD6D8E4, 0xFFFFFFFF, on));
     }
 
-    private void drawOrbitDetail(Renderer2D r, GuiGraphicsExtractor graphics, float mx, float my, float blend) {
+    private void drawOrbitDetail(Renderer2D r, GuiGraphics graphics, float mx, float my, float blend) {
         drawOrbitHero(r, mx, my, blend);
         float s = orbitDetailScale();
         float px = orbitPanelX(), py = orbitPanelY();
@@ -2898,12 +2898,12 @@ public final class OgModernScreen extends Screen {
 
     private void closeMenu() {
         onClose();
-        if (minecraft.gui.screen() == this) finishClose();
+        if (minecraft.screen == this) finishClose();
     }
 
     private void finishClose() {
-        if (minecraft.gui.screen() == this) {
-            minecraft.gui.setScreen(returnTo);
+        if (minecraft.screen == this) {
+            minecraft.setScreen(returnTo);
         }
         returnTo = null;
     }
@@ -2984,6 +2984,6 @@ public final class OgModernScreen extends Screen {
         configPanel.unfocus();
         Screen behind = returnTo;
         returnTo = null;
-        minecraft.gui.setScreen(new HudEditorScreen(manager, owner::accentColor, behind, true));
+        minecraft.setScreen(new HudEditorScreen(manager, owner::accentColor, behind, true));
     }
 }

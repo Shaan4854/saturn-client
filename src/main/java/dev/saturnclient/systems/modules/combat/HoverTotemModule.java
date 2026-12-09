@@ -11,7 +11,7 @@ import dev.saturnclient.utils.player.SlotSelection;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Items;
 
@@ -38,7 +38,7 @@ public final class HoverTotemModule extends Module {
         var player = client.player;
         if (player == null || client.gameMode == null || player.isSpectator()
                 || !client.getWindow().isFocused() || SlotSelection.isOwned()
-                || !(client.gui.screen() instanceof AbstractContainerScreen<?> screen)
+                || !(client.screen instanceof AbstractContainerScreen<?> screen)
                 || screen.getMenu() != player.containerMenu || !screen.getMenu().getCarried().isEmpty()
                 || client.mouseHandler.isLeftPressed() || client.mouseHandler.isRightPressed()) {
             resetHover();
@@ -77,8 +77,8 @@ public final class HoverTotemModule extends Module {
             return;
         }
 
-        client.gameMode.handleContainerInput(screen.getMenu().containerId, slot.index, destination,
-                ContainerInput.SWAP, player);
+        client.gameMode.handleInventoryMouseClick(screen.getMenu().containerId, slot.index, destination,
+                ClickType.SWAP, player);
         resetHover();
     }
 

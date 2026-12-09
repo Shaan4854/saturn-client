@@ -66,7 +66,7 @@ public final class StreamProofModule extends Module {
         if (gui.isBinding() || gui.isTyping()) {
             return false;
         }
-        Screen screen = client.gui.screen();
+        Screen screen = client.screen;
         return screen == null || !(screen.getFocused() instanceof EditBox);
     }
 

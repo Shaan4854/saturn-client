@@ -12,7 +12,7 @@ import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.utils.hud.HudPlacement;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -83,8 +83,8 @@ public final class PulseModule extends Module {
         pendingPulse = false;
     }
 
-    private void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if (!isEnabled() || contacts.isEmpty() || client.gui.hud.isHidden()) return;
+    private void render(Minecraft client, GuiGraphics graphics) {
+        if (!isEnabled() || contacts.isEmpty() || client.options.hideGui) return;
         float scale = HudPlacement.scale(client);
         int color = 0xFF8AB4FF;
         int lineHeight = client.font.lineHeight + 2;

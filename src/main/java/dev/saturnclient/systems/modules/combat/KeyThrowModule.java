@@ -86,7 +86,7 @@ abstract class KeyThrowModule extends Module {
             return;
         }
         SaturnClient.ROTATIONS.holdLocalRotation(client, false);
-        var animation = stack.getInteractAnimation();
+        var animation = stack.getSwingAnimation();
         var result = client.gameMode.useItem(player, InteractionHand.MAIN_HAND);
         if (!(result instanceof InteractionResult.Success success)) {
             setEnabled(false);
@@ -94,7 +94,7 @@ abstract class KeyThrowModule extends Module {
         }
         thrown = true;
         readyAt = GameTime.nanos() + Math.max(MIN_SWITCH_BACK_MS, switchBackDelay.get()) * NANOS_PER_MS;
-        if (success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
+        if (success.swingSource() == InteractionResult.SwingSource.CLIENT) {
             player.swing(InteractionHand.MAIN_HAND, animation, false);
         }
     }

@@ -38,7 +38,7 @@ public final class TargetEspModule extends Module {
     }
 
     public Snapshot snapshot(Minecraft client) {
-        if (client.player == null || client.level == null || client.gui.hud.isHidden()) {
+        if (client.player == null || client.level == null || client.options.hideGui) {
             reset();
             return null;
         }

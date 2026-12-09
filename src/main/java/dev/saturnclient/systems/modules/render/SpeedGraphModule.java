@@ -18,7 +18,7 @@ import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.utils.hud.HudPlacement;
 import dev.saturnclient.utils.player.HorizontalSpeed;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 
@@ -77,8 +77,8 @@ public final class SpeedGraphModule extends Module implements PlacedHudElement {
     }
 
     @Override
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if ((!isEnabled() && visibility.value() == 0) || client.player == null || client.level == null || client.gui.hud.isHidden()) {
+    public void render(Minecraft client, GuiGraphics graphics) {
+        if ((!isEnabled() && visibility.value() == 0) || client.player == null || client.level == null || client.options.hideGui) {
             hide();
             return;
         }

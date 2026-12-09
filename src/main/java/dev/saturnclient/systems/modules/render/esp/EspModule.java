@@ -20,7 +20,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
@@ -171,14 +171,14 @@ public final class EspModule extends Module {
     public void submitWorld(PoseStack pose, LevelRenderState state, SubmitNodeCollector collector) {
         var client = Minecraft.getInstance();
         if (!StreamProofModule.hideEsp() && active == box && client.player != null && client.level != null
-                && !client.gui.hud.isHidden() && !state.cameraRenderState.isPanoramicMode) {
+                && !client.options.hideGui && !state.cameraRenderState.isPanoramicMode) {
             box.submit(client, pose, state, collector);
         }
     }
 
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
+    public void render(Minecraft client, GuiGraphics graphics) {
         if (!StreamProofModule.hideEsp() && active != null && client.player != null && client.level != null
-                && !client.gui.hud.isHidden()) {
+                && !client.options.hideGui) {
             active.render(client, graphics);
         }
     }

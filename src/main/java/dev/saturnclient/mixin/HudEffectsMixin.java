@@ -2,7 +2,7 @@ package dev.saturnclient.mixin;
 
 import dev.saturnclient.SaturnClient;
 import dev.saturnclient.systems.modules.render.EffectsModule;
-import net.minecraft.client.gui.Hud;
+import net.minecraft.client.gui.Gui;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

@@ -115,13 +115,13 @@ public final class PearlCatchModule extends Module {
         }
         if (readyAt < 0) readyAt = ticks;
         if (ticks - readyAt < throwDelay.get() || player.getCooldowns().isOnCooldown(player.getMainHandItem())) return;
-        var animation = player.getMainHandItem().getInteractAnimation();
+        var animation = player.getMainHandItem().getSwingAnimation();
         var result = client.gameMode.useItem(player, InteractionHand.MAIN_HAND);
         if (!(result instanceof InteractionResult.Success success)) {
             setEnabled(false);
             return;
         }
-        if (success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
+        if (success.swingSource() == InteractionResult.SwingSource.CLIENT) {
             player.swing(InteractionHand.MAIN_HAND, animation, false);
         }
         readyAt = -1;
@@ -145,7 +145,7 @@ public final class PearlCatchModule extends Module {
     }
 
     private boolean waitingForScreen(Minecraft client) {
-        return originalSlot < 0 && client.gui.screen() != null && ready(client);
+        return originalSlot < 0 && client.screen != null && ready(client);
     }
 
     private boolean valid(Minecraft client) {

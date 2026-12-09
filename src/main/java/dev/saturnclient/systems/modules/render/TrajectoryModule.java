@@ -17,7 +17,7 @@ import dev.saturnclient.utils.projectile.ProjectileTrajectory;
 import dev.saturnclient.utils.projectile.WeaponShot;
 import dev.saturnclient.utils.rotation.Rotation;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.FishingHook;
@@ -103,7 +103,7 @@ public final class TrajectoryModule extends Module {
     }
 
     public List<Prediction> update(Minecraft client, float partialTick) {
-        if (!isEnabled() || client.player == null || client.level == null || client.gui.hud.isHidden()) {
+        if (!isEnabled() || client.player == null || client.level == null || client.options.hideGui) {
             clear();
             return List.of();
         }
@@ -263,10 +263,10 @@ public final class TrajectoryModule extends Module {
         }
     }
 
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
+    public void render(Minecraft client, GuiGraphics graphics) {
         if (!isEnabled() || !predictionTag.get() || client.player == null || client.level != sourceLevel
-                || client.gui.hud.isHidden()) return;
-        Vec3 cameraPosition = client.gameRenderer.mainCamera().position();
+                || client.options.hideGui) return;
+        Vec3 cameraPosition = client.gameRenderer.getMainCamera().position();
         float delta = tagClock.nextDelta();
         var active = new HashSet<UUID>();
         var visible = new ArrayList<Tag>();
@@ -295,8 +295,8 @@ public final class TrajectoryModule extends Module {
         }
     }
 
-    private void renderTag(Minecraft client, GuiGraphicsExtractor graphics, Tag tag, float scale, float delta) {
-        var camera = client.gameRenderer.mainCamera();
+    private void renderTag(Minecraft client, GuiGraphics graphics, Tag tag, float scale, float delta) {
+        var camera = client.gameRenderer.getMainCamera();
         Vec3 point = tag.position;
         Vec3 relative = point.subtract(camera.position());
         var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());

@@ -1,7 +1,7 @@
 package dev.saturnclient.events;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
-public record OverlayRenderEvent(Minecraft client, GuiGraphicsExtractor graphics) {
+public record OverlayRenderEvent(Minecraft client, GuiGraphics graphics) {
 }

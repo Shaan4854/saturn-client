@@ -258,8 +258,8 @@ public final class StunCobModule extends Module {
         }
         var result = client.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, aimHit);
         if (result instanceof InteractionResult.Success success
-                && success.swingSource() == InteractionResult.SwingSource.PREDICTED) {
-            player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getInteractAnimation(), false);
+                && success.swingSource() == InteractionResult.SwingSource.CLIENT) {
+            player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getSwingAnimation(), false);
         }
         stage = 2;
         stageTick = ticks;

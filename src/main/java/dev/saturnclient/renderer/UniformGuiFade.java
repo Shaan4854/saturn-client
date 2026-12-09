@@ -10,7 +10,7 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.FilterMode;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
@@ -26,7 +26,7 @@ public final class UniformGuiFade {
     private UniformGuiFade() {
     }
 
-    public static void begin(GuiGraphicsExtractor graphics, float opacity) {
+    public static void begin(GuiGraphics graphics, float opacity) {
         if (opacity >= 1 || !PostProcessingModule.active()) return;
         GuiRenderState state = GuiGraphicsAccess.of(graphics).saturn$renderState();
         Request request = new Request(Math.clamp(opacity, 0, 1));
@@ -36,7 +36,7 @@ public final class UniformGuiFade {
         graphics.nextStratum();
     }
 
-    public static void end(GuiGraphicsExtractor graphics) {
+    public static void end(GuiGraphics graphics) {
         GuiRenderState state = GuiGraphicsAccess.of(graphics).saturn$renderState();
         Request request = REQUESTS.get(state);
         if (request == null) return;
@@ -52,7 +52,7 @@ public final class UniformGuiFade {
     public static void prepare(GuiRenderState state) {
         Request request = REQUESTS.get(state);
         if (request == null) return;
-        RenderTarget target = Minecraft.getInstance().gameRenderer.mainRenderTarget();
+        RenderTarget target = Minecraft.getInstance().gameRenderer.getMainRenderTarget();
         if (backdrop == null || backdrop.width != target.width || backdrop.height != target.height) {
             if (backdrop != null) backdrop.destroyBuffers();
             backdrop = new TextureTarget("Saturn Client uniform GUI fade", target.width, target.height, GpuFormat.RGBA8_UNORM, null);

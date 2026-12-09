@@ -6,7 +6,7 @@ import dev.saturnclient.settings.IntSetting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.inventory.ContainerInput;
+import net.minecraft.world.inventory.ClickType;
 
 /** Keeps a totem in the offhand: refills it from the inventory right after one pops. */
 public final class TotemFlowModule extends Module {
@@ -26,7 +26,7 @@ public final class TotemFlowModule extends Module {
             wait = delay.get();
             return;
         }
-        if (client.gui.screen() != null && !(client.gui.screen() instanceof InventoryScreen)) {
+        if (client.screen != null && !(client.screen instanceof InventoryScreen)) {
             return;
         }
         if (wait-- > 0) {
@@ -39,7 +39,7 @@ public final class TotemFlowModule extends Module {
             }
             int slot = i < 9 ? 36 + i : i;
             
-            client.gameMode.handleContainerInput(client.player.inventoryMenu.containerId, slot, 40, ContainerInput.SWAP, client.player);
+            client.gameMode.handleInventoryMouseClick(client.player.inventoryMenu.containerId, slot, 40, ClickType.SWAP, client.player);
             wait = delay.get();
             return;
         }

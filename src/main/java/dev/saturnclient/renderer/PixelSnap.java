@@ -1,7 +1,7 @@
 package dev.saturnclient.renderer;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import org.joml.Vector2f;
 
@@ -15,7 +15,7 @@ public final class PixelSnap {
         return Math.max(1, Math.round(pixels)) / pixels;
     }
 
-    public static void push(GuiGraphicsExtractor graphics, float x, float y, float size) {
+    public static void push(GuiGraphics graphics, float x, float y, float size) {
         var pose = graphics.pose();
         float guiScale = Minecraft.getInstance().getWindow().getGuiScale();
         float scale = (float) Math.sqrt(Math.abs(pose.m00() * pose.m11() - pose.m01() * pose.m10()));

@@ -10,7 +10,7 @@ import dev.saturnclient.renderer.ObservatoryPalette;
 import dev.saturnclient.renderer.Renderer2D;
 import dev.saturnclient.renderer.SaturnStyle;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import dev.saturnclient.settings.ActionSetting;
 import dev.saturnclient.settings.BooleanSetting;
@@ -199,7 +199,7 @@ public final class CinematicMenuModule extends Module {
         return customMenu() && earphoneSlider.get();
     }
 
-    public void renderBackground(GuiGraphicsExtractor graphics, float x, float y, float width, float height) { }
+    public void renderBackground(GuiGraphics graphics, float x, float y, float width, float height) { }
 
     public int glassOpacity() {
         return Math.round(255 * glassOpacity.get() / 100f);

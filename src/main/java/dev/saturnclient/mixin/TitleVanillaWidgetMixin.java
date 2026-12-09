@@ -3,7 +3,7 @@ package dev.saturnclient.mixin;
 import dev.saturnclient.renderer.CinematicMenuRenderer;
 
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,9 +17,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(AbstractWidget.class)
 public abstract class TitleVanillaWidgetMixin {
-    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIF)V",
+    @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V",
             at = @At("HEAD"), cancellable = true)
-    private void saturn$hideVanillaTitleWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
+    private void saturn$hideVanillaTitleWidget(GuiGraphics graphics, int mouseX, int mouseY,
                                                float partialTick, CallbackInfo ci) {
         if (CinematicMenuRenderer.suppressVanillaWidget((AbstractWidget) (Object) this)) ci.cancel();
     }

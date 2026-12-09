@@ -1,6 +1,6 @@
 package dev.saturnclient.renderer;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 
 import org.joml.Vector2f;
@@ -9,11 +9,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ClipStack implements AutoCloseable {
-    private final GuiGraphicsExtractor graphics;
+    private final GuiGraphics graphics;
     private int depth;
     private final List<Scope> scopes = new ArrayList<>();
 
-    ClipStack(GuiGraphicsExtractor graphics) {
+    ClipStack(GuiGraphics graphics) {
         this.graphics = graphics;
     }
 

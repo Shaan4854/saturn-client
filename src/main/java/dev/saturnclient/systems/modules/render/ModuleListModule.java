@@ -18,7 +18,7 @@ import dev.saturnclient.systems.modules.Module;
 import dev.saturnclient.systems.modules.client.ClickGuiModule;
 import dev.saturnclient.utils.hud.HudPlacement;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -58,8 +58,8 @@ public final class ModuleListModule extends Module implements PlacedHudElement {
     }
 
     @Override
-    public void render(Minecraft client, GuiGraphicsExtractor graphics) {
-        if (client.player == null || client.level == null || client.gui.hud.isHidden()
+    public void render(Minecraft client, GuiGraphics graphics) {
+        if (client.player == null || client.level == null || client.options.hideGui
                 || !isEnabled() && !pop.exiting()) {
             clear();
             return;

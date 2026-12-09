@@ -5,7 +5,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
@@ -46,8 +46,8 @@ public record WeaponShot(double speed, double gravity, boolean bow) {
 
     public static EntityType<?> projectile(LocalPlayer player) {
         var ammo = ammo(player);
-        if (ammo.is(Items.SPECTRAL_ARROW)) return EntityTypes.SPECTRAL_ARROW;
-        return ammo.is(Items.FIREWORK_ROCKET) ? EntityTypes.FIREWORK_ROCKET : EntityTypes.ARROW;
+        if (ammo.is(Items.SPECTRAL_ARROW)) return EntityType.SPECTRAL_ARROW;
+        return ammo.is(Items.FIREWORK_ROCKET) ? EntityType.FIREWORK_ROCKET : EntityType.ARROW;
     }
 
     public static ItemStack ammo(LocalPlayer player) {

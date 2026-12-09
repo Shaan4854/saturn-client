@@ -20,7 +20,7 @@ public abstract class MouseHandlerFreecamMixin {
             ci.cancel();
             return;
         }
-        if (client.gui.screen() == null && window == client.getWindow().handle()
+        if (client.screen == null && window == client.getWindow().handle()
                 && SaturnClient.MODULES.get(FreecamModule.class).scroll(vertical)) {
             ci.cancel();
         }

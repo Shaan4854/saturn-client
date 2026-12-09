@@ -9,7 +9,7 @@ import dev.saturnclient.utils.network.RecentServers;
 import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.screens.ConnectScreen;
@@ -190,7 +190,7 @@ public final class ObservatoryMenuRenderer {
 
     // ------------------------------------------------------------------ frame
 
-    public static void render(TitleScreen title, GuiGraphicsExtractor graphics, CinematicMenuModule module,
+    public static void render(TitleScreen title, GuiGraphics graphics, CinematicMenuModule module,
                               int mouseX, int mouseY) {
         screen = title;
         active = true;

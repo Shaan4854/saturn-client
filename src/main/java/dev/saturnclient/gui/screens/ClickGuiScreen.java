@@ -36,7 +36,7 @@ import dev.saturnclient.systems.modules.render.DynamicIslandModule;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
@@ -243,12 +243,12 @@ public class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         Screen behind = screenBehind();
         if (behind != null) {
             behind.extractBackground(graphics, -1, -1, partialTick);
             graphics.nextStratum();
-            behind.extractRenderState(graphics, -1, -1, partialTick);
+            behind.render(graphics, -1, -1, partialTick);
         } else if (minecraft.level == null) {
             extractPanorama(graphics, partialTick);
         }
@@ -269,7 +269,7 @@ public class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         deltaTime = clock.nextDelta();
         float oldWidth = screenWidth();
         float oldHeight = screenHeight();
@@ -363,7 +363,7 @@ public class ClickGuiScreen extends Screen {
     public void openHudEditor() {
         Screen back = returnTo;
         returnTo = null;
-        minecraft.gui.setScreen(new HudEditorScreen(manager, accent, back, true));
+        minecraft.setScreen(new HudEditorScreen(manager, accent, back, true));
     }
 
     private void drawDescription(Renderer2D renderer, float mouseX, float mouseY) {
@@ -1326,8 +1326,8 @@ public class ClickGuiScreen extends Screen {
     @Override
     public void tick() {
         super.tick();
-        if (closing && windowPop.value() <= CLOSED && minecraft.gui.screen() == this) {
-            minecraft.gui.setScreen(returnTo);
+        if (closing && windowPop.value() <= CLOSED && minecraft.screen == this) {
+            minecraft.setScreen(returnTo);
             returnTo = null;
         }
     }

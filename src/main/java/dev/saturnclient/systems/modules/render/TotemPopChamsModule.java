@@ -109,7 +109,7 @@ public final class TotemPopChamsModule extends Module {
     public void submit(PoseStack pose, LevelRenderState state, SubmitNodeCollector collector) {
         if (!isEnabled() || state.cameraRenderState.isPanoramicMode) return;
         var client = Minecraft.getInstance();
-        if (client.level == null || client.player == null || client.gui.hud.isHidden()) {
+        if (client.level == null || client.player == null || client.options.hideGui) {
             echoes.clear();
             lastLevel = null;
             return;

@@ -39,7 +39,7 @@ public final class AutoReconnectModule extends Module {
             tries = 0;
             return;
         }
-        if (!(client.gui.screen() instanceof DisconnectedScreen) || lastServer == null) {
+        if (!(client.screen instanceof DisconnectedScreen) || lastServer == null) {
             disconnectedAt = 0;
             return;
         }
