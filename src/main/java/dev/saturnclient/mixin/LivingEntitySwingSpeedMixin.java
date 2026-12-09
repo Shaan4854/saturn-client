@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntitySwingSpeedMixin {
-    @ModifyReturnValue(method = "getModifiedSwingDuration", at = @At("RETURN"))
+    @ModifyReturnValue(method = "getCurrentSwingDuration", at = @At("RETURN"))
     private int saturn$swingSpeed(int original) {
         if ((Object) this != Minecraft.getInstance().player) return original;
         return SaturnClient.MODULES.get(SwingAnimationsModule.class).swingDuration(original);

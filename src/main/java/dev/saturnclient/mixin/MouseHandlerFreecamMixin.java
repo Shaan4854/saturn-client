@@ -27,7 +27,7 @@ public abstract class MouseHandlerFreecamMixin {
     }
 
     @Inject(method = "onMove", at = @At("HEAD"), cancellable = true)
-    private void saturn$autoTotemLock(long window, double x, double y, double deltaX, double deltaY, CallbackInfo ci) {
+    private void saturn$autoTotemLock(long window, double x, double y, CallbackInfo ci) {
         if (SaturnClient.MODULES.get(AutoTotemModule.class).locksMouse()) ci.cancel();
     }
 

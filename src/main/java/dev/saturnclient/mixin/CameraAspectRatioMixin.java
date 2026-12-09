@@ -2,25 +2,30 @@ package dev.saturnclient.mixin;
 
 import dev.saturnclient.SaturnClient;
 import dev.saturnclient.systems.modules.render.AspectRatioModule;
-import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.client.Camera;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import net.minecraft.client.renderer.GameRenderer;
+import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
-@Mixin(Camera.class)
+@Mixin(GameRenderer.class)
 public abstract class CameraAspectRatioMixin {
-    @ModifyVariable(method = "setupPerspective", at = @At("HEAD"), argsOnly = true, ordinal = 3)
-    private float saturn$aspectWidth(float width, @Local(argsOnly = true, ordinal = 4) float height) {
-        if (false || height <= 0) return width;
-        return SaturnClient.MODULES.get(AspectRatioModule.class).aspectRatio(width / height) * height;
+    private static Matrix4f saturn$aspect(Matrix4f original) {
+        var module = SaturnClient.MODULES.get(AspectRatioModule.class);
+        if (!module.isEnabled()) return original;
+        // Horizontal scale in clip space: x' = x / aspect.
+        float aspect = module.aspectRatio(1);
+        if (aspect == 1) return original;
+        return new Matrix4f(original).scale(1f / aspect, 1, 1);
     }
 
-    @ModifyArg(method = "createProjectionMatrixForCulling", at = @At(value = "INVOKE",
-            target = "Lorg/joml/Matrix4f;perspective(FFFFZ)Lorg/joml/Matrix4f;"), index = 1)
-    private float saturn$cullingAspect(float original) {
-        return false ? original
-                : SaturnClient.MODULES.get(AspectRatioModule.class).aspectRatio(original);
+    @ModifyReturnValue(method = "getProjectionMatrix", at = @At("RETURN"))
+    private Matrix4f saturn$aspectProjection(Matrix4f original) {
+        return saturn$aspect(original);
+    }
+
+    @ModifyReturnValue(method = "getProjectionMatrixForCulling", at = @At("RETURN"))
+    private Matrix4f saturn$aspectCulling(Matrix4f original) {
+        return saturn$aspect(original);
     }
 }

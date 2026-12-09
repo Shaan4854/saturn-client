@@ -21,7 +21,7 @@ import java.util.Optional;
 @Mixin(ClientPacketListener.class)
 public abstract class ClientPacketListenerVelocityMixin {
     @Inject(method = "handleSetEntityMotion", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/network/protocol/game/ClientboundSetEntityMotionPacket;movement()Lnet/minecraft/world/phys/Vec3;"),
+            target = "Lnet/minecraft/network/protocol/game/ClientboundSetEntityMotionPacket;getMovement()Lnet/minecraft/world/phys/Vec3;"),
             cancellable = true)
     private void saturn$cancelMotion(ClientboundSetEntityMotionPacket packet, CallbackInfo ci) {
         var player = Minecraft.getInstance().player;
@@ -31,7 +31,7 @@ public abstract class ClientPacketListenerVelocityMixin {
     }
 
     @ModifyExpressionValue(method = "handleSetEntityMotion", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/network/protocol/game/ClientboundSetEntityMotionPacket;movement()Lnet/minecraft/world/phys/Vec3;"))
+            target = "Lnet/minecraft/network/protocol/game/ClientboundSetEntityMotionPacket;getMovement()Lnet/minecraft/world/phys/Vec3;"))
     private Vec3 saturn$motion(Vec3 movement, ClientboundSetEntityMotionPacket packet) {
         var player = Minecraft.getInstance().player;
         return player == null || packet.getId() != player.getId() ? movement : SaturnClient.MODULES.get(VelocityModule.class).motion(player, movement);
