@@ -299,7 +299,7 @@ public final class TrajectoryModule extends Module {
         var camera = client.gameRenderer.getMainCamera();
         Vec3 point = tag.position;
         Vec3 relative = point.subtract(camera.position());
-        var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
+        var matrix = dev.saturnclient.compat.Compat.viewRotationProjection(camera, new Matrix4f());
         var projected = matrix.transform(
                 new Vector4f((float) relative.x, (float) relative.y, (float) relative.z, 1));
         if (!projected.isFinite() || projected.w <= 0.001f || projected.z < -projected.w || projected.z > projected.w) return;

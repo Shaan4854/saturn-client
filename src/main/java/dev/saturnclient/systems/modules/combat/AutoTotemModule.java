@@ -28,7 +28,7 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Items;
 
-import org.lwjgl.sdl.SDLMouse;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -194,7 +194,7 @@ public final class AutoTotemModule extends Module {
         if (nextX == cursorX && nextY == cursorY && !locksMouse()) return;
         cursorX = nextX;
         cursorY = nextY;
-        SDLMouse.SDL_WarpMouseInWindow(window.handle(), (float) cursorX, (float) cursorY);
+        GLFW.glfwSetCursorPos(window.handle(), cursorX, cursorY);
         var mouse = (MouseHandlerAccessor) client.mouseHandler;
         mouse.saturn$setXpos(cursorX);
         mouse.saturn$setYpos(cursorY);

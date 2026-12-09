@@ -70,7 +70,7 @@ public final class NametagsModule extends Module {
         if (!isEnabled() || client.player == null || client.level == null || client.options.hideGui) return;
         if (streamSafe.get() && StreamProofModule.hideHud()) return;
         var camera = client.gameRenderer.getMainCamera();
-        var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
+        var matrix = dev.saturnclient.compat.Compat.viewRotationProjection(camera, new Matrix4f());
         float tick = client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float scale = HudPlacement.scale(client);
         float viewportWidth = graphics.guiWidth() / scale;

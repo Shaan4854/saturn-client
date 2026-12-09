@@ -182,7 +182,7 @@ public final class HealthIndicatorsModule extends Module {
         if (!isEnabled() || client.player == null || client.level == null || client.options.hideGui) return;
         float delta = clock.nextDelta();
         var camera = client.gameRenderer.getMainCamera();
-        var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
+        var matrix = dev.saturnclient.compat.Compat.viewRotationProjection(camera, new Matrix4f());
         float partialTick = client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float scale = HudPlacement.scale(client);
         float viewportWidth = graphics.guiWidth() / scale;

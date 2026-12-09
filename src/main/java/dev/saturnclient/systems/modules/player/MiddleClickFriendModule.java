@@ -8,7 +8,7 @@ import dev.saturnclient.utils.player.Gameplay;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
-import org.lwjgl.sdl.SDLMouse;
+import dev.saturnclient.compat.Mouse;
 
 public final class MiddleClickFriendModule extends Module {
     private boolean pressed;
@@ -19,7 +19,7 @@ public final class MiddleClickFriendModule extends Module {
 
     @Override
     public void tick(Minecraft client) {
-        boolean down = (SDLMouse.SDL_GetMouseState(null, null) & (1 << (SDLMouse.SDL_BUTTON_MIDDLE - 1))) != 0;
+        boolean down = Mouse.isDown(Mouse.MIDDLE);
         boolean clicked = down && !pressed;
         pressed = down;
         if (!clicked || client.player == null || !Gameplay.focused(client)

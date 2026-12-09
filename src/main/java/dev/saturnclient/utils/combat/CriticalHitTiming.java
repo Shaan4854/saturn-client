@@ -106,10 +106,10 @@ public final class CriticalHitTiming {
             }
             box = box.move(resolvedMovement);
             motion = new Vec3(
-                    (resolvedMovement.x == intendedMovement.x ? intendedMovement.x : 0) * LivingEntity.BASE_HORIZONTAL_AIR_DRAG,
+                    (resolvedMovement.x == intendedMovement.x ? intendedMovement.x : 0) * dev.saturnclient.compat.Compat.BASE_HORIZONTAL_AIR_DRAG,
                     ((resolvedMovement.y == intendedMovement.y ? intendedMovement.y : 0) - player.getGravity())
-                            * LivingEntity.BASE_VERTICAL_AIR_DRAG,
-                    (resolvedMovement.z == intendedMovement.z ? intendedMovement.z : 0) * LivingEntity.BASE_HORIZONTAL_AIR_DRAG);
+                            * dev.saturnclient.compat.Compat.BASE_VERTICAL_AIR_DRAG,
+                    (resolvedMovement.z == intendedMovement.z ? intendedMovement.z : 0) * dev.saturnclient.compat.Compat.BASE_HORIZONTAL_AIR_DRAG);
         }
         return -1;
     }

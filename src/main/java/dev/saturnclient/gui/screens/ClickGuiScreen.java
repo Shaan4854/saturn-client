@@ -1158,7 +1158,7 @@ public class ClickGuiScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontal, double vertical) {
         if (closing) return true;
-        boolean control = InputConstants.isKeyDown(InputConstants.KEY_LCONTROL) || InputConstants.isKeyDown(InputConstants.KEY_RCONTROL);
+        boolean control = InputConstants.isKeyDown(net.minecraft.client.Minecraft.getInstance().getWindow(), InputConstants.KEY_LCONTROL) || InputConstants.isKeyDown(net.minecraft.client.Minecraft.getInstance().getWindow(), InputConstants.KEY_RCONTROL);
         if (control || draggedPanel != null) {
             if (vertical != 0) {
                 float steps = Math.round(targetResizeScale / RESIZE_STEP) + Math.signum((float) vertical);

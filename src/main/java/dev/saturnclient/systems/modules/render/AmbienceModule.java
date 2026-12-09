@@ -60,7 +60,7 @@ public final class AmbienceModule extends Module {
         int second = ThemeColors.secondary();
         inverse.set(projection).mul(camera.viewRotationMatrix).invert().get(inverseData);
         float time = (float) (((now - epoch) * 1.0e-9) % 3600);
-        float zeroToOne = RenderSystem.getDevice().getDeviceInfo().isZZeroToOne() ? 1 : 0;
+        float zeroToOne = false ? 1 : 0;
         PostEffectUtils.writeUniform(chain, "SaturnAmbienceInverse", inverseData);
         PostEffectUtils.writeUniform(chain, "SaturnAmbienceConfig", start, end, MAX_BLUR * blur.get() / 100f, zeroToOne,
                 strength * opacity.get() / 100f, clouds.get() / 100f, time, translucent ? 1 : 0);

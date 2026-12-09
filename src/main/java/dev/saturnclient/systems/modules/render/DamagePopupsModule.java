@@ -118,7 +118,7 @@ public final class DamagePopupsModule extends Module {
         long now = System.nanoTime();
         double maxAge = Math.max(0.25, duration.seconds());
         var camera = client.gameRenderer.getMainCamera();
-        var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
+        var matrix = dev.saturnclient.compat.Compat.viewRotationProjection(camera, new Matrix4f());
         float guiScale = HudPlacement.scale(client);
         float viewportW = event.graphics().guiWidth() / guiScale;
         float viewportH = event.graphics().guiHeight() / guiScale;

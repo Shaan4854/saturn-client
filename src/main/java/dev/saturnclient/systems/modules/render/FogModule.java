@@ -64,7 +64,7 @@ public final class FogModule extends Module {
                 blend(ARGB.blueFloat(accent) * brightness, vanilla == null ? 0 : vanilla.z, vanilla != null),
                 strength * opacity.get() / 100f);
         PostEffectUtils.writeUniform(chain, "SaturnFogConfig", start, end, sky.get() ? SKY_STRENGTH : 0,
-                RenderSystem.getDevice().getDeviceInfo().isZZeroToOne() ? 1 : 0);
+                false ? 1 : 0);
         return true;
     }
 

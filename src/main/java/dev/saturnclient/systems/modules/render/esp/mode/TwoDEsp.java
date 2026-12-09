@@ -57,7 +57,7 @@ public final class TwoDEsp extends EspMode {
             phase = (phase + delta * 0.45f) % 1f;
         }
         var camera = client.gameRenderer.getMainCamera();
-        var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
+        var matrix = dev.saturnclient.compat.Compat.viewRotationProjection(camera, new Matrix4f());
         float tick = client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         try (var renderer = new Renderer2D(graphics)) {
             for (var player : client.level.players()) {

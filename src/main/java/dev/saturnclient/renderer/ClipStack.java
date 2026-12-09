@@ -1,7 +1,6 @@
 package dev.saturnclient.renderer;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
 
 import org.joml.Vector2f;
 
@@ -38,7 +37,7 @@ public final class ClipStack implements AutoCloseable {
         int top = covering ? (int) Math.floor(y1) : Math.round(y1);
         int right = covering ? (int) Math.ceil(x2) : Math.round(x2);
         int bottom = covering ? (int) Math.ceil(y2) : Math.round(y2);
-        GuiGraphicsAccess.of(graphics).saturn$pushScissor(new ScreenRectangle(left, top, right - left, bottom - top));
+        graphics.enableScissor(left, top, right, bottom);
         return new Scope(++depth);
     }
 

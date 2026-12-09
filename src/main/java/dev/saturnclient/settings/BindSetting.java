@@ -2,7 +2,8 @@ package dev.saturnclient.settings;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
-import org.lwjgl.sdl.SDLMouse;
+import dev.saturnclient.compat.Mouse;
+import net.minecraft.client.Minecraft;
 
 public class BindSetting extends Setting<Integer> {
     public BindSetting() {
@@ -31,14 +32,9 @@ public class BindSetting extends Setting<Integer> {
             return false;
         }
         if (keyCode >= 0) {
-            return InputConstants.isKeyDown(keyCode);
+            return InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), keyCode);
         }
-        return isMouseDown(SDLMouse.SDL_GetMouseState(null, null));
-    }
-
-    private boolean isMouseDown(int pressedButtons) {
-        int button = -get() - 1;
-        return (pressedButtons & (1 << (button - 1))) != 0;
+        return Mouse.isDown(-get() - 1);
     }
 
     @Override
@@ -53,15 +49,15 @@ public class BindSetting extends Setting<Integer> {
         if (get() < -1) {
             int button = -get() - 1;
             return switch (button) {
-                case SDLMouse.SDL_BUTTON_LEFT -> "LMB";
-                case SDLMouse.SDL_BUTTON_MIDDLE -> "MMB";
-                case SDLMouse.SDL_BUTTON_RIGHT -> "RMB";
-                case SDLMouse.SDL_BUTTON_X1 -> "MB4";
-                case SDLMouse.SDL_BUTTON_X2 -> "MB5";
+                case Mouse.LEFT -> "LMB";
+                case Mouse.MIDDLE -> "MMB";
+                case Mouse.RIGHT -> "RMB";
+                case Mouse.X1 -> "MB4";
+                case Mouse.X2 -> "MB5";
                 default -> "Mouse " + button;
             };
         }
-        return shorten(InputConstants.Type.KEYBOARD.getOrCreate(get()).getDisplayName().getString());
+        return shorten(InputConstants.Type.KEYSYM.getOrCreate(get()).getDisplayName().getString());
     }
 
     private static String shorten(String name) {

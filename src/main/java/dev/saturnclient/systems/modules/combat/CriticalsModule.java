@@ -84,9 +84,9 @@ public final class CriticalsModule extends Module {
             }
             box = box.move(movement);
             motion = new Vec3(
-                    (movement.x == motion.x ? movement.x : 0) * LivingEntity.BASE_HORIZONTAL_AIR_DRAG,
-                    ((movement.y == motion.y ? movement.y : 0) - gravity) * LivingEntity.BASE_VERTICAL_AIR_DRAG,
-                    (movement.z == movement.z ? movement.z : 0) * LivingEntity.BASE_HORIZONTAL_AIR_DRAG);
+                    (movement.x == motion.x ? movement.x : 0) * dev.saturnclient.compat.Compat.BASE_HORIZONTAL_AIR_DRAG,
+                    ((movement.y == motion.y ? movement.y : 0) - gravity) * dev.saturnclient.compat.Compat.BASE_VERTICAL_AIR_DRAG,
+                    (movement.z == movement.z ? movement.z : 0) * dev.saturnclient.compat.Compat.BASE_HORIZONTAL_AIR_DRAG);
         }
         return lastFallingTick;
     }

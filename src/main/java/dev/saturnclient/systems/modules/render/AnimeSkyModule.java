@@ -64,7 +64,7 @@ public final class AnimeSkyModule extends Module {
         Palette palette = palette(theme.get());
         inverse.set(projection).mul(camera.viewRotationMatrix).invert().get(inverseData);
         float time = (float) (((now - epoch) * 1.0e-9) % 3600);
-        float zeroToOne = RenderSystem.getDevice().getDeviceInfo().isZZeroToOne() ? 1 : 0;
+        float zeroToOne = false ? 1 : 0;
 
         PostEffectUtils.writeUniform(chain, "SaturnAnimeSkyInverse", inverseData);
         PostEffectUtils.writeUniform(chain, "SaturnAnimeSkyConfig",

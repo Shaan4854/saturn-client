@@ -42,7 +42,7 @@ public final class CombatDebugModule extends Module {
             return;
         }
         var camera = client.gameRenderer.getMainCamera();
-        var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
+        var matrix = dev.saturnclient.compat.Compat.viewRotationProjection(camera, new Matrix4f());
         float width = graphics.guiWidth();
         float height = graphics.guiHeight();
         try (var renderer = new Renderer2D(graphics)) {

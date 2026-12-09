@@ -97,7 +97,7 @@ public final class FastPlaceModule extends Module {
         float scale = HudPlacement.scale(client);
         float viewportWidth = graphics.guiWidth() / scale;
         float viewportHeight = graphics.guiHeight() / scale;
-        var matrix = camera.getViewRotationProjectionMatrix(new Matrix4f());
+        var matrix = dev.saturnclient.compat.Compat.viewRotationProjection(camera, new Matrix4f());
         int color = trace.valid() ? 0xFF66F29A : 0xFFFF6B6B;
         var pose = graphics.pose();
         pose.pushMatrix();
