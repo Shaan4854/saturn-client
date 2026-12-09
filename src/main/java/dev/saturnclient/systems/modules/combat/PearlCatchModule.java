@@ -115,14 +115,13 @@ public final class PearlCatchModule extends Module {
         }
         if (readyAt < 0) readyAt = ticks;
         if (ticks - readyAt < throwDelay.get() || player.getCooldowns().isOnCooldown(player.getMainHandItem())) return;
-        var animation = player.getMainHandItem().getSwingAnimation();
         var result = client.gameMode.useItem(player, InteractionHand.MAIN_HAND);
         if (!(result instanceof InteractionResult.Success success)) {
             setEnabled(false);
             return;
         }
         if (success.swingSource() == InteractionResult.SwingSource.CLIENT) {
-            player.swing(InteractionHand.MAIN_HAND, animation, false);
+            player.swing(InteractionHand.MAIN_HAND);
         }
         readyAt = -1;
         if (windCharge) {

@@ -115,7 +115,7 @@ public final class AutoTotemModule extends Module {
         }
 
         if (!active()) {
-            if (!client.getWindow().isFocused()) return;
+            if (!client.isWindowActive()) return;
 
             if (player.isUsingItem()) client.gameMode.releaseUsingItem(player);
             if (wantsSilent() && client.screen == null && player.containerMenu == player.inventoryMenu) {

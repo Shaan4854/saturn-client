@@ -44,9 +44,9 @@ public final class ArmorAlertModule extends Module {
             int left = stack.getMaxDamage() - stack.getDamageValue();
             if (left * 100f / stack.getMaxDamage() <= percent.get()) {
                 if (warned.add(key)) {
-                    client.player.sendSystemMessage(Component.literal(
+                    client.player.displayClientMessage(Component.literal(
                             "\u00a7c[Saturn]\u00a77 " + stack.getHoverName().getString()
-                                    + " low: " + left + " uses left"));
+                                    + " low: " + left + " uses left"), false);
                     if (client.level != null) {
                         client.player.playSound(net.minecraft.sounds.SoundEvents.ANVIL_LAND, 0.4f, 1.6f);
                     }

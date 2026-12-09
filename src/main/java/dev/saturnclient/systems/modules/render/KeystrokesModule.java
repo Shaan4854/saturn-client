@@ -16,7 +16,6 @@ import dev.saturnclient.utils.hud.HudPlacement;
 import dev.saturnclient.utils.rotation.Rotation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.protocol.game.ServerboundAttackPacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
@@ -82,7 +81,7 @@ public final class KeystrokesModule extends Module implements PlacedHudElement {
 
     private void packetSent(PacketSentEvent event) {
         var packet = event.packet();
-        if (packet instanceof ServerboundAttackPacket) {
+        if (dev.saturnclient.compat.Compat.isAttack(packet)) {
             attackUntil = System.nanoTime() + PRESS_NANOS;
         } else if (packet instanceof ServerboundPlayerActionPacket action) {
             if (action.getAction() == ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK) {

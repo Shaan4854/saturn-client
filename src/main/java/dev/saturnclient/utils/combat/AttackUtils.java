@@ -5,7 +5,6 @@ import dev.saturnclient.systems.modules.combat.AntiBotModule;
 import dev.saturnclient.systems.modules.combat.StickyTargetModule;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.protocol.game.ServerboundPunchPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -50,10 +49,8 @@ public final class AttackUtils {
             return piercingAttack(client);
         }
 
-        var animation = player.getMainHandItem().getAttackAnimation();
         client.gameMode.attack(player, target);
-        player.swing(InteractionHand.MAIN_HAND, animation, false);
-        player.connection.send(ServerboundPunchPacket.INSTANCE);
+        player.swing(InteractionHand.MAIN_HAND);
         return true;
     }
 
@@ -66,7 +63,7 @@ public final class AttackUtils {
         if (piercing == null) {
             return false;
         }
-        client.gameMode.piercingAttack(stack.getAttackAnimation(), piercing);
+        client.gameMode.piercingAttack(piercing);
         return true;
     }
 

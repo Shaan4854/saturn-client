@@ -26,14 +26,13 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.network.protocol.common.ServerboundKeepAlivePacket;
 import net.minecraft.network.protocol.common.ServerboundResourcePackPacket;
-import net.minecraft.network.protocol.game.ServerboundAttackPacket;
 import net.minecraft.network.protocol.game.ServerboundChatCommandPacket;
 import net.minecraft.network.protocol.game.ServerboundChatPacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
-import net.minecraft.network.protocol.game.ServerboundPunchPacket;
+import net.minecraft.network.protocol.game.ServerboundSwingPacket;
 import net.minecraft.network.protocol.game.ServerboundSignUpdatePacket;
-import net.minecraft.network.protocol.game.ServerboundSpectatorActionPacket;
+import net.minecraft.network.protocol.game.ServerboundTeleportToEntityPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
 import net.minecraft.world.entity.player.Player;
@@ -90,8 +89,8 @@ public final class FakeLagModule extends Module {
         if (packet instanceof ServerboundKeepAlivePacket || packet instanceof ServerboundChatPacket
                 || packet instanceof ServerboundChatCommandPacket) return false;
         if (packet.isTerminal() || packet instanceof ServerboundResourcePackPacket
-                || packet instanceof ServerboundAttackPacket || packet instanceof ServerboundInteractPacket
-                || packet instanceof ServerboundPunchPacket && flushOnSwing.get() || packet instanceof ServerboundSpectatorActionPacket
+                || dev.saturnclient.compat.Compat.isAttack(packet) || packet instanceof ServerboundInteractPacket
+                || packet instanceof ServerboundSwingPacket && flushOnSwing.get() || packet instanceof ServerboundTeleportToEntityPacket
                 || packet instanceof ServerboundPlayerActionPacket || packet instanceof ServerboundUseItemOnPacket
                 || packet instanceof ServerboundUseItemPacket || packet instanceof ServerboundSignUpdatePacket) {
             flush(true);

@@ -251,7 +251,6 @@ public abstract class BlockInteractionController<T extends BlockInteractionContr
         var hand = InteractionHand.MAIN_HAND;
         var stack = client.player.getMainHandItem();
         int count = stack.getCount();
-        var animation = stack.getSwingAnimation();
         useTick = ticks;
         useBoundary = tickBoundary;
         suppressHeldUse = client.options.keyUse.isDown();
@@ -259,9 +258,8 @@ public abstract class BlockInteractionController<T extends BlockInteractionContr
         nextPlace = ticks + placeDelay.get();
         if (result instanceof InteractionResult.Success success
                 && success.swingSource() == InteractionResult.SwingSource.CLIENT) {
-            client.player.swing(hand, animation, false);
+            client.player.swing(hand);
             if (!stack.isEmpty() && (stack.getCount() != count || client.player.hasInfiniteMaterials())) {
-                client.player.itemUsed(hand);
             }
         }
         target = null;

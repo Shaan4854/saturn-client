@@ -383,7 +383,7 @@ public class ModuleManager {
     }
 
     private static boolean canUseBind(Minecraft client, Module module) {
-        if (!client.getWindow().isFocused()) {
+        if (!client.isWindowActive()) {
             return false;
         }
         var screen = client.screen;
@@ -415,7 +415,7 @@ public class ModuleManager {
             return;
         }
         if (mode == BindModeSetting.Mode.HOLD) {
-            if (state.holdingBind && (!pressed || !Minecraft.getInstance().getWindow().isFocused())) {
+            if (state.holdingBind && (!pressed || !Minecraft.getInstance().isWindowActive())) {
                 state.holdingBind = false;
                 module.setEnabled(false);
             } else if (canUseBind && pressed && !state.pressed) {

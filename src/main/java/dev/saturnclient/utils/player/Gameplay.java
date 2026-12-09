@@ -10,7 +10,7 @@ public final class Gameplay {
     }
 
     public static boolean focused(Minecraft client) {
-        return !inMenu(client) && client.getWindow().isFocused();
+        return !inMenu(client) && client.isWindowActive();
     }
 
     public static boolean inMenu(Minecraft client) {

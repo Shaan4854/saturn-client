@@ -681,12 +681,10 @@ public final class SpearMaceModule extends Module implements PlacedHudElement {
             return false;
         }
         selectedSlot = slot;
-        var animation = player.getMainHandItem().getSwingAnimation();
         if (client.gameMode.useItem(player, InteractionHand.MAIN_HAND) instanceof InteractionResult.Success success) {
             if (success.swingSource() == InteractionResult.SwingSource.CLIENT) {
-                player.swing(InteractionHand.MAIN_HAND, animation, false);
+                player.swing(InteractionHand.MAIN_HAND);
             }
-            player.itemUsed(InteractionHand.MAIN_HAND);
         }
         if (previous >= 0 && previous != slot && AttributeSwap.swap(client, previous)) {
             selectedSlot = previous;

@@ -158,7 +158,6 @@ public final class PearlGrapplerModule extends Module {
         }
         if (readyAt < 0) readyAt = ticks;
         if (ticks - readyAt < throwDelay.get()) return;
-        var animation = stack.getSwingAnimation();
         float yaw = player.getYRot();
         float pitch = player.getXRot();
         player.setYRot(rotation.yaw());
@@ -175,7 +174,7 @@ public final class PearlGrapplerModule extends Module {
             return;
         }
         if (success.swingSource() == InteractionResult.SwingSource.CLIENT) {
-            player.swing(InteractionHand.MAIN_HAND, animation, false);
+            player.swing(InteractionHand.MAIN_HAND);
         }
         thrownAt = ticks;
     }

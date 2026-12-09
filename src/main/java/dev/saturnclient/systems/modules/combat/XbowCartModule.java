@@ -66,8 +66,8 @@ public final class XbowCartModule extends Module {
         else if (cartSlot(client) == -1) missing = "TNT minecart";
         else if (flintSlot(client) == -1) missing = "flint and steel";
         if (missing != null) {
-            client.player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                    "\u00a7c[Saturn]\u00a77 XbowCart needs a " + missing + " in the hotbar"));
+            client.player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "\u00a7c[Saturn]\u00a77 XbowCart needs a " + missing + " in the hotbar"), false);
             setEnabled(false);
             return;
         }
@@ -176,7 +176,7 @@ public final class XbowCartModule extends Module {
                 var result = client.gameMode.useItem(player, InteractionHand.MAIN_HAND);
                 if (result instanceof InteractionResult.Success success
                         && success.swingSource() == InteractionResult.SwingSource.CLIENT) {
-                    player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getAttackAnimation(), false);
+                    player.swing(InteractionHand.MAIN_HAND);
                 }
                 setEnabled(false);
             }
@@ -197,7 +197,7 @@ public final class XbowCartModule extends Module {
         var result = client.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit);
         if (result instanceof InteractionResult.Success success
                 && success.swingSource() == InteractionResult.SwingSource.CLIENT) {
-            player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getAttackAnimation(), false);
+            player.swing(InteractionHand.MAIN_HAND);
         }
     }
 

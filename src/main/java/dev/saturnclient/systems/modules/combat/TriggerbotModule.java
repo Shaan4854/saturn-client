@@ -71,8 +71,8 @@ public final class TriggerbotModule extends Module {
         if (spinSilent.get() && !spinHinted && client.player != null
                 && !SaturnClient.MODULES.get(dev.saturnclient.systems.modules.render.RotationsModule.class).isEnabled()) {
             spinHinted = true;
-            client.player.sendSystemMessage(Component.literal(
-                    "\u00a77[Saturn]\u00a7f Turn on the Rotations module to see your silent 360 in third person (F5)."));
+            client.player.displayClientMessage(Component.literal(
+                    "\u00a77[Saturn]\u00a7f Turn on the Rotations module to see your silent 360 in third person (F5)."), false);
         }
     }
 

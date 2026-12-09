@@ -31,7 +31,7 @@ public final class ShieldStates {
         } else if (packet instanceof ClientboundLoginPacket || packet instanceof ClientboundRespawnPacket) {
             states.clear();
         } else if (packet instanceof ClientboundRemoveEntitiesPacket remove) {
-            remove.entityIds().forEach(id -> states.remove(id));
+            remove.getEntityIds().forEach(id -> states.remove(id));
         } else if (packet instanceof ClientboundSetEntityDataPacket data && data.packedItems() != null) {
             int flagsId = LivingEntityFlagsAccessor.saturn$livingFlags().id();
             for (var value : data.packedItems()) {

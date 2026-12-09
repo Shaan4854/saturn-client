@@ -94,11 +94,10 @@ public final class AutoExpModule extends Module {
                 || ticks - switchedAt < switchDelay.get() || ticks - thrownAt < throwDelay.get()) {
             return;
         }
-        var animation = stack.getSwingAnimation();
         var result = client.gameMode.useItem(player, hand);
         if (!(result instanceof InteractionResult.Success success)) return;
         thrownAt = ticks;
-        if (success.swingSource() == InteractionResult.SwingSource.CLIENT) player.swing(hand, animation, false);
+        if (success.swingSource() == InteractionResult.SwingSource.CLIENT) player.swing(hand);
     }
 
     private void start(Minecraft client) {

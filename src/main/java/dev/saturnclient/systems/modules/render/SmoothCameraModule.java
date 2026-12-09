@@ -26,7 +26,7 @@ public final class SmoothCameraModule extends Module {
     public Vec3 smooth(Camera camera, Vec3 target) {
         var client = Minecraft.getInstance();
         if (!isEnabled() || smoothness.get() == 0 || client.player == null || client.level == null
-                || camera.entity() != client.player || camera.isPanoramicMode()) {
+                || camera.entity() != client.player || false) {
             reset();
             return target;
         }

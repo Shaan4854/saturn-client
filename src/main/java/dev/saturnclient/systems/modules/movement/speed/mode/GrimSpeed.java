@@ -286,7 +286,6 @@ public final class GrimSpeed extends SpeedMode {
         lastBoatTick = player.tickCount;
         if (boatRotations.silent()) placedRotation = sent;
         else placedCamera = true;
-        var animation = player.getItemInHand(hand).getSwingAnimation();
         float yaw = player.getYRot();
         float pitch = player.getXRot();
         InteractionResult result;
@@ -302,7 +301,7 @@ public final class GrimSpeed extends SpeedMode {
         }
         if (result instanceof InteractionResult.Success success
                 && success.swingSource() == InteractionResult.SwingSource.CLIENT) {
-            player.swing(hand, animation, false);
+            player.swing(hand);
         }
     }
 

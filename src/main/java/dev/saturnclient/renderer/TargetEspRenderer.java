@@ -132,7 +132,7 @@ public final class TargetEspRenderer {
         try {
             pose.translate(center);
             pose.rotate(state.cameraRenderState.orientation);
-            pose.rotateDegrees(Axis.ZP, (float) (180 * (1 - Math.cos(time * 1.6))));
+            pose.mulPose(Axis.ZP.rotationDegrees((float) (180 * (1 - Math.cos(time * 1.6)))));
             float halfSize = snapshot.size() * (0.9f + snapshot.opacity() * 0.1f) * 0.5f;
             int tint = ARGB.multiplyAlpha(ARGB.srgbLerp(0.35f, color, SaturnStyle.ring()), snapshot.opacity());
             collector.submitCustomGeometry(pose, CROSSHAIR_RENDER_TYPE, (transform, vertices) -> {

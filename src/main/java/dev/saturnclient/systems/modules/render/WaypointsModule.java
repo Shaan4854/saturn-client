@@ -213,7 +213,7 @@ public final class WaypointsModule extends Module {
 
     private static void notify(Minecraft client, String message) {
         if (client.player != null) {
-            client.player.sendSystemMessage(net.minecraft.network.chat.Component.literal(message));
+            client.player.displayClientMessage(net.minecraft.network.chat.Component.literal(message), false);
         }
     }
 

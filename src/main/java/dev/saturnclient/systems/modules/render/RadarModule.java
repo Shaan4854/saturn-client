@@ -31,7 +31,7 @@ public final class RadarModule extends Module {
         if (!isEnabled() || client.player == null || client.level == null || client.options.hideGui
                 || client.screen != null) return;
         var camera = client.gameRenderer.getMainCamera();
-        if (camera.isPanoramicMode()) return;
+        if (false) return;
         float scale = HudPlacement.scale(client);
         float viewportWidth = graphics.guiWidth() / scale;
         float viewportHeight = graphics.guiHeight() / scale;

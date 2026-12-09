@@ -408,10 +408,8 @@ public final class DiveMaceModule extends Module {
 
     private static boolean useHeld(Minecraft client, InteractionHand hand) {
         var player = client.player;
-        var animation = player.getItemInHand(hand).getSwingAnimation();
         if (!(client.gameMode.useItem(player, hand) instanceof InteractionResult.Success success)) return false;
-        if (success.swingSource() == InteractionResult.SwingSource.CLIENT) player.swing(hand, animation, false);
-        player.itemUsed(hand);
+        if (success.swingSource() == InteractionResult.SwingSource.CLIENT) player.swing(hand);
         return true;
     }
 

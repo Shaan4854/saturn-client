@@ -52,22 +52,22 @@ public final class SwingAnimationsModule extends Module {
             float sweep = (float) Math.sin(Math.sqrt(swing) * Math.PI);
             float turn = (float) Math.sin(swing * swing * Math.PI);
             pose.translate(side * 0.56f, -0.52f, -0.72f);
-            pose.rotateDegrees(Axis.YP, side * (45 - turn * 18));
-            pose.rotateDegrees(Axis.ZP, side * sweep * -18);
-            pose.rotateDegrees(Axis.XP, sweep * -76);
-            pose.rotateDegrees(Axis.YP, side * -45);
+            pose.mulPose(Axis.YP.rotationDegrees(side * (45 - turn * 18)));
+            pose.mulPose(Axis.ZP.rotationDegrees(side * sweep * -18));
+            pose.mulPose(Axis.XP.rotationDegrees(sweep * -76));
+            pose.mulPose(Axis.YP.rotationDegrees(side * -45));
             return;
         }
         float sweep = (float) Math.sin(Math.pow(swing, 0.53) * Math.PI);
         float dip = mode.get().equals("Power") ? Math.clamp(equipProgress, 0, 1) * 0.6f : 0;
         pose.translate(side * 0.56f, -0.52f - dip, -0.72f);
-        pose.rotateDegrees(Axis.XP, 48);
+        pose.mulPose(Axis.XP.rotationDegrees(48));
         if (mode.get().equals("Flick")) {
-            pose.rotateDegrees(Axis.YP, side * -58);
-            pose.rotateDegrees(Axis.ZP, side * (108 + sweep * 22));
+            pose.mulPose(Axis.YP.rotationDegrees(side * -58));
+            pose.mulPose(Axis.ZP.rotationDegrees(side * (108 + sweep * 22)));
         } else {
-            pose.rotateDegrees(Axis.YP, side * (-58 + sweep * 32));
-            pose.rotateDegrees(Axis.ZP, side * 108);
+            pose.mulPose(Axis.YP.rotationDegrees(side * (-58 + sweep * 32)));
+            pose.mulPose(Axis.ZP.rotationDegrees(side * 108));
         }
     }
 }

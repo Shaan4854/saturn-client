@@ -5,14 +5,13 @@ import dev.saturnclient.systems.modules.combat.FakeLagModule;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.common.ServerboundPongPacket;
 import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
-import net.minecraft.network.protocol.game.ServerboundAttackPacket;
 import net.minecraft.network.protocol.game.ServerboundClientTickEndPacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerAbilitiesPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerCommandPacket;
-import net.minecraft.network.protocol.game.ServerboundPunchPacket;
+import net.minecraft.network.protocol.game.ServerboundSwingPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
@@ -68,8 +67,8 @@ public final class PostMonitor {
         if (!sentFlying) return;
         if (firstPost == null && (packet instanceof ServerboundPlayerAbilitiesPacket
                 || packet instanceof ServerboundSetCarriedItemPacket || packet instanceof ServerboundInteractPacket
-                || packet instanceof ServerboundUseItemOnPacket || packet instanceof ServerboundAttackPacket
-                || packet instanceof ServerboundPunchPacket || packet instanceof ServerboundUseItemPacket
+                || packet instanceof ServerboundUseItemOnPacket || dev.saturnclient.compat.Compat.isAttack(packet)
+                || packet instanceof ServerboundSwingPacket || packet instanceof ServerboundUseItemPacket
                 || packet instanceof ServerboundPlayerActionPacket || packet instanceof ServerboundPlayerCommandPacket)) {
             firstPost = name;
         }

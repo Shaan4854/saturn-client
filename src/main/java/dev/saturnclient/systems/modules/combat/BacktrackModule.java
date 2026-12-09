@@ -113,7 +113,7 @@ public final class BacktrackModule extends Module {
             return false;
         }
         if (target == null) return false;
-        if (packet instanceof ClientboundRemoveEntitiesPacket removed && removed.entityIds().contains(target.getId())) {
+        if (packet instanceof ClientboundRemoveEntitiesPacket removed && removed.getEntityIds().contains(target.getId())) {
             flush();
             target = null;
             return false;

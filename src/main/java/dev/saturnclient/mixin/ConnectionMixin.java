@@ -9,7 +9,6 @@ import dev.saturnclient.events.PostAttackEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ServerboundAttackPacket;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,7 +36,7 @@ public abstract class ConnectionMixin {
 
     @Inject(method = "send(Lnet/minecraft/network/protocol/Packet;Lio/netty/channel/ChannelFutureListener;Z)V", at = @At("HEAD"))
     private void saturn$beforeAttack(Packet<?> packet, ChannelFutureListener listener, boolean flush, CallbackInfo ci) {
-        if (!(packet instanceof ServerboundAttackPacket attack)) {
+        if (!dev.saturnclient.compat.Compat.isAttack(packet)) {
             return;
         }
         var client = Minecraft.getInstance();
@@ -45,12 +44,12 @@ public abstract class ConnectionMixin {
             return;
         }
 
-        SaturnClient.EVENTS.post(new AttackEvent(client, attack.entityId()));
+        SaturnClient.EVENTS.post(new AttackEvent(client, dev.saturnclient.compat.Compat.attackTarget(packet)));
     }
 
     @Inject(method = "send(Lnet/minecraft/network/protocol/Packet;Lio/netty/channel/ChannelFutureListener;Z)V", at = @At("RETURN"))
     private void saturn$afterCriticalAttack(Packet<?> packet, ChannelFutureListener listener, boolean flush, CallbackInfo ci) {
-        if (!(packet instanceof ServerboundAttackPacket)) {
+        if (!dev.saturnclient.compat.Compat.isAttack(packet)) {
             return;
         }
         var client = Minecraft.getInstance();

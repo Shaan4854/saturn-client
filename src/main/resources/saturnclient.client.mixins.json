@@ -8,6 +8,8 @@
     "TitleSplashHideMixin",
     "ClientCommonPacketListenerResourcePackMixin",
     "EditBoxAccessor",
+    "InteractPacketAccessor",
+    "AnimatePacketAccessor",
     "GuiGraphicsExtractorMixin",
     "ScissorStackInvoker",
     "GuiRendererMixin",

@@ -17,7 +17,7 @@ import net.minecraft.network.protocol.game.ClientboundMoveEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket;
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
 import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket;
-import net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket;
+import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -144,13 +144,13 @@ public final class AntiBotModule extends Module {
     public void packet(Packet<?> packet) {
         if (!ready(Minecraft.getInstance())) return;
         switch (packet) {
-            case ClientboundSwingAnimationPacket swing -> {
-                var body = tracker.existing(swing.entityId());
+            case ClientboundAnimatePacket swing when dev.saturnclient.compat.Compat.isSwingAnimation(swing) -> {
+                var body = tracker.existing(swing.getId());
                 if (body != null) body.swung = true;
-                else if (level.getEntity(swing.entityId()) instanceof Player player) tracker.body(player.getId(), player.getUUID()).swung = true;
+                else if (level.getEntity(swing.getId()) instanceof Player player) tracker.body(player.getId(), player.getUUID()).swung = true;
             }
             case ClientboundRemoveEntitiesPacket remove -> {
-                for (int id : remove.entityIds()) tracker.forgetBody(id);
+                for (int id : remove.getEntityIds()) tracker.forgetBody(id);
             }
             case ClientboundPlayerInfoRemovePacket remove -> {
                 for (UUID id : remove.profileIds()) tracker.forgetListing(id);

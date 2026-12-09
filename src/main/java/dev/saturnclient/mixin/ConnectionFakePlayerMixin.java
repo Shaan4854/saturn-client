@@ -8,7 +8,6 @@ import io.netty.channel.ChannelFutureListener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ServerboundAttackPacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +21,7 @@ public abstract class ConnectionFakePlayerMixin {
             at = @At("HEAD"), cancellable = true)
     private void saturn$fakePlayer(Packet<?> packet, ChannelFutureListener listener, boolean flush, CallbackInfo ci) {
         var module = SaturnClient.MODULES.get(FakePlayerModule.class);
-        if (packet instanceof ServerboundAttackPacket attack && module.isFake(attack.entityId())) {
+        if (dev.saturnclient.compat.Compat.isAttack(packet) && module.isFake(dev.saturnclient.compat.Compat.attackTarget(packet))) {
             var client = Minecraft.getInstance();
             if (client.isSameThread()) module.hit(client);
             ci.cancel();

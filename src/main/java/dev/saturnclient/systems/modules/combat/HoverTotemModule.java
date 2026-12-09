@@ -37,7 +37,7 @@ public final class HoverTotemModule extends Module {
     public void tick(Minecraft client) {
         var player = client.player;
         if (player == null || client.gameMode == null || player.isSpectator()
-                || !client.getWindow().isFocused() || SlotSelection.isOwned()
+                || !client.isWindowActive() || SlotSelection.isOwned()
                 || !(client.screen instanceof AbstractContainerScreen<?> screen)
                 || screen.getMenu() != player.containerMenu || !screen.getMenu().getCarried().isEmpty()
                 || client.mouseHandler.isLeftPressed() || client.mouseHandler.isRightPressed()) {

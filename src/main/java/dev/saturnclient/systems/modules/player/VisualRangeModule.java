@@ -58,7 +58,7 @@ public final class VisualRangeModule extends Module {
 
     private static void chat(Minecraft client, String message) {
         if (client.player != null) {
-            client.player.sendSystemMessage(Component.literal(message));
+            client.player.displayClientMessage(Component.literal(message), false);
         }
     }
 

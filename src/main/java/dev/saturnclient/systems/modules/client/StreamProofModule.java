@@ -59,7 +59,7 @@ public final class StreamProofModule extends Module {
     }
 
     private boolean canPanic(Minecraft client) {
-        if (!client.getWindow().isFocused()) {
+        if (!client.isWindowActive()) {
             return false;
         }
         ClickGuiModule gui = SaturnClient.MODULES.get(ClickGuiModule.class);

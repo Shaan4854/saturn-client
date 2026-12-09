@@ -93,7 +93,7 @@ public final class FastPlaceModule extends Module {
             return;
         }
         var camera = client.gameRenderer.getMainCamera();
-        if (camera.isPanoramicMode()) return;
+        if (false) return;
         float scale = HudPlacement.scale(client);
         float viewportWidth = graphics.guiWidth() / scale;
         float viewportHeight = graphics.guiHeight() / scale;

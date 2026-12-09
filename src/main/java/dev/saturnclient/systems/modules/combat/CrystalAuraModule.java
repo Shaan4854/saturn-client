@@ -576,7 +576,7 @@ public final class CrystalAuraModule extends Module {
 
     private void incoming(IncomingPacketEvent event) {
         if (event.packet() instanceof ClientboundRemoveEntitiesPacket remove) {
-            for (int id : remove.entityIds()) dead.remove(id);
+            for (int id : remove.getEntityIds()) dead.remove(id);
         } else if (event.packet() instanceof ClientboundAddEntityPacket add && pendingSpawn != null
                 && add.getType() == EntityType.END_CRYSTAL
                 && BlockPos.containing(add.getX(), add.getY(), add.getZ()).equals(pendingSpawn)) {
